@@ -1,1 +1,84 @@
-# PSI-HOTEL-CHYNE-PUBLIC
+# Psí hotel Chýně MCP server
+
+Psí hotel Chýně is a dog hotel in Chýně near Prague, Czech Republic. Its public Model Context Protocol (MCP) server provides hotel information, checks availability, estimates prices and sends non-binding inquiries.
+
+## Endpoint and transport
+
+- Website: [psihotelchyne.cz](https://psihotelchyne.cz)
+- MCP endpoint: `https://psihotelchyne.cz/mcp`
+- Transport: MCP Streamable HTTP, using JSON-RPC 2.0 over HTTP POST
+- Access: No authentication or API key is required.
+- Request headers: `Content-Type: application/json` and `Accept: application/json, text/event-stream`
+- Response content type: `application/json`
+
+## Tools
+
+| Tool | Title | Read only | Description |
+| --- | --- | --- | --- |
+| `get_hotel_info` | Hotel information | Yes | Returns the hotel's services, its rooms with their prices per 24 hours in CZK, the dog size classes, the season rule and surcharges, contact details and links to the inquiry form, price list and terms. |
+| `check_availability` | Check availability | Yes | Tells which days of a date range are full or closed for a service. |
+| `get_price_quote` | Get an indicative price quote | Yes | Gives an indicative price per room (a range from czk to czkMax) for dates, a number of dogs and, when known, the size, heat answer and aggression-to-dogs answer of each dog, together with the availability of the same dates. |
+| `send_inquiry` | Send a non-binding inquiry | No | Sends a non-binding inquiry to the hotel for the person you act for. |
+
+Use `get_hotel_info` for current prices.
+
+**Do not call `send_inquiry` to test. It sends a real inquiry to the hotel.**
+
+## Add the server to an MCP client
+
+Add a remote server in your MCP client, select Streamable HTTP and set its URL as shown in this example server entry.
+
+```json
+{
+  "url": "https://psihotelchyne.cz/mcp"
+}
+```
+
+## HTTP examples
+
+### Initialize
+
+```sh
+curl --request POST 'https://psihotelchyne.cz/mcp' \
+  --header 'Content-Type: application/json' \
+  --header 'Accept: application/json, text/event-stream' \
+  --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"example-client","version":"1.0.0"}}}'
+```
+
+### List tools
+
+```sh
+curl --request POST 'https://psihotelchyne.cz/mcp' \
+  --header 'Content-Type: application/json' \
+  --header 'Accept: application/json, text/event-stream' \
+  --data '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+```
+
+### Get an indicative price quote
+
+```sh
+curl --request POST 'https://psihotelchyne.cz/mcp' \
+  --header 'Content-Type: application/json' \
+  --header 'Accept: application/json, text/event-stream' \
+  --data '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_price_quote","arguments":{"from":"2027-02-14","to":"2027-02-16","dogs":1}}}'
+```
+
+## Rules for AI agents
+
+- Use the server only when a person asks you to look into the hotel's services for their dog or to ask the hotel for one of those services.
+- Show the person a summary of the inquiry and get a clear yes before calling `send_inquiry`. Set `confirmedByUser` to `true` only after that approval.
+- Ask for the person's phone number and e-mail address. Both are required. Never invent them.
+- Use only facts the person gives you about the dog, including temperament, biting, heat and vaccination. Fill a field only with what the person told you.
+- Ask whether the person wants the hotel's news e-mails. Set `newsletterOptOut` to `true` if they decline.
+- Send the inquiry once. If the server refuses it, follow its instructions on which fields to fix or how long to wait before trying again.
+- Present price ranges as estimates. The hotel confirms the final price.
+- Availability checks, quotes and inquiries reserve nothing. The inquiry is non-binding, and the hotel answers by phone or e-mail.
+
+## Reference
+
+- [Tool parameters and responses](docs/tools.md)
+- [Česká verze](README.cs.md)
+
+## Licence
+
+Documentation licensed under Apache-2.0, see LICENSE.
