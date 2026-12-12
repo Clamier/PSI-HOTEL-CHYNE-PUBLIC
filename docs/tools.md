@@ -40,7 +40,7 @@ This tool accepts an empty object.
 
 **Check availability**
 
-Tells which days of a date range are full or closed for a service. Days that are not listed in fullDays are free. occupancy is a rough level (low, medium or high) or null. For the one-hour meeting, takenHours lists the start hours that are taken. notOffered lists the rooms, or the whole service, that the hotel does not sell for these dates, this number of dogs or a dog aggressive to other dogs; never offer them, not even on free days. The answer carries a link to the prefilled non-binding inquiry form. Read only; nothing is reserved.
+Tells which days of a date range are full or closed for a service. fullDays covers only closed days and capacity: a day missing from it is open and has room, but the rules below can still rule it out. occupancy is a rough level (low, medium or high) or null. For the one-hour meeting, takenHours lists the start hours that are taken; a meeting also needs a day that is tomorrow or later and not a Sunday, and a start hour from 10:00 to 18:00 that is not in takenHours. notOffered lists the rooms, or the whole service, that the hotel does not sell for these dates, this number of dogs or a dog aggressive to other dogs; never offer them, not even on days missing from fullDays. The answer carries a link to the prefilled non-binding inquiry form. Read only; nothing is reserved.
 
 Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHint: false`.
 
@@ -109,8 +109,8 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Room key, or null for a service without rooms. |
-| `depositCzk` | number or null | Lowest deposit in CZK for this room if the hotel confirms the booking today, 30 % of czk (an unanswered size or heat answer counts as the cheapest one); null when no deposit is asked. See deposit.rule. |
-| `depositCzkMax` | number or null | Highest deposit in CZK for this room if the hotel confirms the booking today: 30 % of the price with every unanswered size or heat answer at its most expensive value. Equal to depositCzk when no answer is missing; null when no deposit is asked. The hotel takes the deposit from the answers the customer gives. |
+| `depositCzk` | number or null | Lowest deposit in CZK for this room if the hotel confirmed the booking today: 30 % of czk, rounded to whole CZK (an unanswered size or heat answer counts as the cheapest one). Null when no deposit is asked. The day the hotel really confirms decides whether a deposit is asked; see deposit.rule. |
+| `depositCzkMax` | number or null | Highest deposit in CZK for this room if the hotel confirmed the booking today: 30 % of the lowest price of the same estimate with every unanswered size or heat answer at its most expensive value, rounded to whole CZK; it is not 30 % of czkMax. Equal to depositCzk when no answer is missing; null when no deposit is asked. The hotel takes the deposit from the answers the customer gives. |
 | `czk` | number | Lowest indicative price of the whole stay in CZK. An unanswered size or heat answer counts as the cheapest one. The price is a range from czk to czkMax; the hotel confirms the final price. |
 | `czkMax` | number | Highest indicative price of the whole stay in CZK. An unanswered size or heat answer counts as the most expensive one. Equal to czk when range is false. |
 | `range` | boolean | Whether the maximum exceeds the minimum price. |
@@ -127,7 +127,7 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 
 **Send a non-binding inquiry**
 
-Sends a non-binding inquiry to the hotel for the person you act for. It is not a booking and reserves nothing; the hotel answers by phone or e-mail. Call it only after the person approved a summary of the inquiry, and set confirmedByUser to true only then. The person's phone and e-mail are required. Temperament, biting and heat answers must come from the person. Ask whether they want the hotel's news e-mails and set newsletterOptOut to true when they do not. A refusal is an error that names the fields to fix or how long to wait.
+Sends a non-binding inquiry to the hotel for the person you act for. It is not a booking and reserves nothing; the hotel answers by phone or e-mail. Call it only after the person approved a summary of the inquiry, and set confirmedByUser to true only then. The person's phone and e-mail are required. The field descriptions say which dog answers each service requires; a refusal names any that are still missing. Temperament, biting and heat answers must come from the person. Ask whether they want the hotel's news e-mails and set newsletterOptOut to true when they do not. A refusal is an error that names the fields to fix or how long to wait.
 
 **Do not call `send_inquiry` to test. It sends a real inquiry to the hotel.**
 
@@ -140,7 +140,7 @@ Annotations are `readOnlyHint: false`, `destructiveHint: true`, and `openWorldHi
 | `confirmedByUser` | boolean | Yes | `true` | Must be true: the person asked for this inquiry to be sent and approved its content. |
 | `name` | string | Yes | Up to 120 characters | Name of the person making the inquiry. |
 | `phone` | string | Yes | Up to 40 characters | The person's phone number for the hotel's reply. |
-| `email` | string | Yes | Up to 4000 characters | The person's email address for the hotel's reply. |
+| `email` | string | Yes | Up to 160 characters | The person's email address for the hotel's reply: a valid address of at most 160 characters. |
 | `service` | string | No | `stay`, `daycare`, `meeting` | Omitted means a stay, for which variant is required. |
 | `from` | string | Yes | Up to 4000 characters | First day, YYYY-MM-DD. |
 | `to` | string | No | Up to 4000 characters | Last day, YYYY-MM-DD. Omitted for a single day. |
@@ -152,7 +152,7 @@ Annotations are `readOnlyHint: false`, `destructiveHint: true`, and `openWorldHi
 | `message` | string | No | Up to 4000 characters | Optional message for the hotel; the form accepts up to 2000 characters. |
 | `language` | string | No | `cs`, `en`, `de`, `es`, `fr`, `it`, `pl`, `sk`, `ru`, `uk`, `zh` | Language of the inquiry; defaults to the site's default language. |
 | `promoCode` | string | No | Up to 80 characters | Optional promotion code supplied by the person. |
-| `newsletterOptOut` | boolean | No | `true`, `false` | True when the person does not want the hotel's news e-mails. Omitted or false leaves them subscribed. |
+| `newsletterOptOut` | boolean | No | `true`, `false` | True unsubscribes the person from the hotel's news e-mails. False or omitted sends no choice, so the person's earlier choice stays: a person who unsubscribed before stays unsubscribed. |
 
 ### Fields in each `dogs[]` item
 
@@ -160,11 +160,11 @@ Annotations are `readOnlyHint: false`, `destructiveHint: true`, and `openWorldHi
 | --- | --- | --- | --- | --- |
 | `name` | string | Yes | Up to 60 characters | Dog's name. |
 | `breed` | string | Yes | Up to 80 characters | Dog's breed as reported by the person. |
-| `size` | string | No | `small`, `medium`, `large`, `giant` | Size by weight, not breed: small: up to 10 kg inclusive; medium: over 10 kg and up to 20 kg inclusive; large: over 20 kg and up to 30 kg inclusive; giant: over 30 kg. |
+| `size` | string | No | `small`, `medium`, `large`, `giant` | Size by weight, not breed: small: up to 10 kg inclusive; medium: over 10 kg and up to 20 kg inclusive; large: over 20 kg and up to 30 kg inclusive; giant: over 30 kg. Required for a stay with 1 to 2 dogs unless the breed sets the size; a crossbreed or a breed whose standard spans a size limit does not, so when in doubt ask for the weight and send the size. A size below the breed's standard counts as missing. Not required for daycare or a meeting. |
 | `sex` | string | No | `male`, `female` | Dog's sex. A male is treated as heat: male for pricing. |
 | `heat` | string | No | `now`, `soon`, `no`, `male`, `unknown` | Female's season: now means in heat now, soon means possibly during the stay, no means not in heat, male means a male dog, unknown means the person does not know. |
-| `bite` | string | No | `no`, `yes` | Has the dog ever been aggressive to other dogs? For 1 to 2 dogs, yes makes a stay VIP only. Above 2 dogs this answer is ignored; discuss details with the hotel by phone. |
-| `biteDog` | string | No | `no`, `yes` | Has the dog ever bitten another person's dog? |
+| `bite` | string | No | `no`, `yes` | Has the dog ever been aggressive to other dogs? Required for a stay and for daycare with 1 to 2 dogs; optional for a meeting. For 1 to 2 dogs, yes makes a stay VIP only. Above 2 dogs this answer is ignored; discuss details with the hotel by phone. |
+| `biteDog` | string | No | `no`, `yes` | Has the dog ever bitten another person's dog? Asked only after bite is yes; then required for a stay and for daycare with 1 to 2 dogs. |
 
 ### Output
 

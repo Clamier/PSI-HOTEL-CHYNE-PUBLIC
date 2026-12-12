@@ -1,6 +1,8 @@
 [![Better Stack Badge](https://incidents.betterstack.com/status-badges/v1/monitor/37bc9.svg)](https://incidents.betterstack.com/?utm_source=status_badge)
 # Psí hotel Chýně MCP server
 
+English | [Česky](README.cs.md)
+
 Psí hotel Chýně is a dog hotel in Chýně near Prague, Czech Republic. Its public Model Context Protocol (MCP) server provides hotel information, checks availability, estimates prices and sends non-binding inquiries.
 
 ## Endpoint and transport

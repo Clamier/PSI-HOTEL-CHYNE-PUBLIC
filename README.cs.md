@@ -1,5 +1,7 @@
 # MCP server Psího hotelu Chýně
 
+[English](README.md) | Česky
+
 Psí hotel Chýně se nachází v Chýni u Prahy v České republice. Jeho veřejný server využívá protokol MCP (Model Context Protocol) a poskytuje informace o hotelu, ověřuje dostupnost, počítá orientační ceny a odesílá nezávazné poptávky.
 
 ## Adresa a způsob připojení
