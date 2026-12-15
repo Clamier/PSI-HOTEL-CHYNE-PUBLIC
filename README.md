@@ -123,6 +123,7 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 ## Reference
 
 - [Tool parameters and responses](docs/tools.md)
+- [Changes of the live server by version](docs/server-changelog.md)
 - [Česká verze](README.cs.md)
 
 ## Feedback and contributions

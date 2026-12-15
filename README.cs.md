@@ -122,6 +122,7 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 ## Podrobnosti
 
 - [Parametry nástrojů a jejich odpovědi](docs/tools.md)
+- [Změny živého serveru podle verzí (anglicky)](docs/server-changelog.md)
 - [English version](README.md)
 
 ## Zpětná vazba a příspěvky

@@ -1,6 +1,12 @@
 # Changelog
 
-Versions follow [Semantic Versioning](https://semver.org/). The version belongs to the example server and the documentation in this repository, not to the hotel's live server.
+Versions follow [Semantic Versioning](https://semver.org/). The version belongs to the example server and the documentation in this repository, not to the hotel's live server. Changes of the live server are in [docs/server-changelog.md](docs/server-changelog.md).
+
+## 1.0.2 (2026-12-15)
+
+- Added the [changelog of the live server](docs/server-changelog.md) from its first public version 2.6.10 on.
+
+No known vulnerability was fixed in this version.
 
 ## 1.0.1 (2026-12-15)
 
