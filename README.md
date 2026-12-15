@@ -1,7 +1,7 @@
+**[README-EN](README.md)** | **[README-CZ](README.cs.md)** | **[PolyForm Strict 1.0.0 license](LICENSE)**
+
 [![Better Stack Badge](https://incidents.betterstack.com/status-badges/v1/monitor/37bc9.svg)](https://incidents.betterstack.com/?utm_source=status_badge)
 # Psí hotel Chýně MCP server
-
-English | [Česky](README.cs.md)
 
 Psí hotel Chýně is a dog hotel in Chýně near Prague, Czech Republic. Its public Model Context Protocol (MCP) server provides hotel information, checks availability, estimates prices and sends non-binding inquiries.
 
@@ -26,6 +26,49 @@ Psí hotel Chýně is a dog hotel in Chýně near Prague, Czech Republic. Its pu
 Use `get_hotel_info` for current prices.
 
 **Do not call `send_inquiry` to test. It sends a real inquiry to the hotel.**
+
+## What the answers look like
+
+These are sample answers of 15 December 2026. The server always returns the current values.
+
+**`get_hotel_info`**, rooms:
+
+| Room | Price per 24 hours | Dogs covered | Walks per day | Daily photo |
+| --- | --- | --- | --- | --- |
+| Classic | 550 CZK | 1 | 0 | No |
+| Premium | 650 CZK | 1 | 1 | Yes |
+| Suite | 1,100 CZK | 2 | 0 | No |
+| VIP (the whole house, all-inclusive) | 2,200 CZK | 2 | 2 | Yes |
+
+**`check_availability`**, 14 to 16 February 2027:
+
+> No full or closed day in this range. Occupancy: low. [...] Nothing is reserved.
+
+**`get_price_quote`**, one dog, 14 to 16 February 2027:
+
+> Indicative price for 1 dog(s), 2027-02-14 to 2027-02-16: Classic 1 100 to 2 310 Kč; Premium 1 300 to 2 510 Kč; VIP 4 400 Kč. [...] The price is indicative and nothing is reserved.
+
+The price is a range because the size of the dog and its heat answer were not given.
+
+## Try it safely with the example server
+
+The folder [example-server](example-server) holds a small MCP server that runs on your computer. It asks the live server for rooms, prices and availability, so you see real data. `send_inquiry` is only simulated there: nothing is sent to the hotel and nothing is stored.
+
+You need Node.js 20 or newer.
+
+```sh
+cd example-server
+npm ci --ignore-scripts
+```
+
+Then add it to your MCP client as a local (stdio) server, with the full path to the file:
+
+```json
+{
+  "command": "node",
+  "args": ["/path/to/example-server/server.mjs"]
+}
+```
 
 ## Add the server to an MCP client
 
@@ -82,6 +125,10 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 - [Tool parameters and responses](docs/tools.md)
 - [Česká verze](README.cs.md)
 
+## Feedback and contributions
+
+Report a bug or send an idea through [issues](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues). How to send a change is in [CONTRIBUTING.md](CONTRIBUTING.md), how to report a security problem in [SECURITY.md](SECURITY.md) and what changed in [CHANGELOG.md](CHANGELOG.md).
+
 ## Licence
 
-Documentation licensed under Apache-2.0, see LICENSE.
+Copyright © 2026 Psí hotel Chýně. Licensed under the PolyForm Strict License 1.0.0, see [LICENSE](LICENSE): noncommercial use only, no passing on and no changed versions. The name, logo and photos of the hotel are not licensed. Reserved rights, additional permissions, the terms for using the live server and the limits of liability are in [NOTICE.md](NOTICE.md).

@@ -1,0 +1,129 @@
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+// Copyright (C) 2026 Psí hotel Chýně, https://psihotelchyne.cz
+// Licence text: ../LICENSE, reserved rights: ../NOTICE.md
+
+// Example MCP server for Psí hotel Chýně, a dog hotel near Prague.
+// It forwards three read-only tools to the hotel's public MCP server, so the user
+// sees live rooms, prices and availability. The fourth tool, send_inquiry, is only
+// simulated. One safety rule holds the whole file: the inquiry never leaves the
+// computer.
+
+import { pathToFileURL } from "node:url";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { Server } from "@modelcontextprotocol/sdk/server/index.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import {
+  CallToolRequestSchema,
+  CallToolResultSchema,
+  ErrorCode,
+  ListToolsRequestSchema,
+  McpError,
+} from "@modelcontextprotocol/sdk/types.js";
+
+const HOTEL_URL = "https://psihotelchyne.cz/mcp";
+const READ_ONLY_TOOLS = ["get_hotel_info", "check_availability", "get_price_quote"];
+const INQUIRY_TOOL = "send_inquiry";
+
+const SIMULATION_PREFIX = "SIMULATION: this example never sends anything to the hotel. ";
+const UPSTREAM_FAILED = "The hotel server did not answer. Please try again later.";
+const NEEDS_CONFIRMATION =
+  "The person has to approve the inquiry first. Show them a summary, get a clear yes, then call again with confirmedByUser: true.";
+const SIMULATED_RESULT_TEXT =
+  "This is a simulation. Nothing was sent to the hotel and nothing was stored.";
+
+const text = (value) => ({ content: [{ type: "text", text: value }] });
+
+// A refusal carries its reason in the text only. Clients check structured content
+// against the tool's output schema, which describes a successful answer, and would
+// show a schema error instead of the reason.
+const refusal = (content) => ({ content, isError: true });
+
+// Build the server. `upstream` needs only listTools() and callTool({ name, arguments }),
+// so the test can pass a fake instead of a live connection.
+export function createExampleServer(upstream) {
+  const server = new Server(
+    { name: "psi-hotel-chyne-example", version: "1.0.0" },
+    {
+      capabilities: { tools: {} },
+      instructions:
+        "Rooms, prices and availability come live from the hotel server; prices are indicative and reserve nothing. " +
+        "send_inquiry is only a simulation and sends nothing.",
+    },
+  );
+
+  server.setRequestHandler(ListToolsRequestSchema, async () => {
+    let tools;
+    try {
+      ({ tools } = await upstream.listTools());
+    } catch {
+      throw new McpError(ErrorCode.InternalError, UPSTREAM_FAILED);
+    }
+    return { tools: tools.filter(isKnownTool).map(markSimulation) };
+  });
+
+  server.setRequestHandler(CallToolRequestSchema, async (request) => {
+    const { name, arguments: args = {} } = request.params;
+
+    if (name === INQUIRY_TOOL) {
+      if (args.confirmedByUser !== true) {
+        return refusal(text(NEEDS_CONFIRMATION).content);
+      }
+      return {
+        ...text(SIMULATED_RESULT_TEXT),
+        structuredContent: { inquiryNumber: null, repeated: false, promo: "not_requested" },
+      };
+    }
+
+    if (!READ_ONLY_TOOLS.includes(name)) {
+      throw new McpError(ErrorCode.InvalidParams, "Unknown tool");
+    }
+
+    try {
+      const result = await upstream.callTool({ name, arguments: args });
+      return result.isError ? refusal(result.content) : result;
+    } catch {
+      return refusal(text(UPSTREAM_FAILED).content);
+    }
+  });
+
+  return server;
+}
+
+function isKnownTool(tool) {
+  return tool.name === INQUIRY_TOOL || READ_ONLY_TOOLS.includes(tool.name);
+}
+
+// The hotel's send_inquiry would send a real inquiry, so it is relabelled and marked
+// read only here: a call to it only produces the simulated answer above.
+function markSimulation(tool) {
+  if (tool.name !== INQUIRY_TOOL) return tool;
+  return {
+    ...tool,
+    description: `${SIMULATION_PREFIX}${tool.description ?? ""}`,
+    annotations: { ...tool.annotations, readOnlyHint: true, destructiveHint: false },
+  };
+}
+
+async function startStdioServer() {
+  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.0.0" });
+  try {
+    await client.connect(new StreamableHTTPClientTransport(new URL(HOTEL_URL)));
+  } catch {
+    // One fixed line only: no error details, and stdout stays clean for the protocol.
+    process.stderr.write(`Cannot reach the hotel server at ${HOTEL_URL}\n`);
+    process.exitCode = 1;
+    return;
+  }
+  const upstream = {
+    listTools: () => client.listTools(),
+    // client.callTool() would turn a refusal of the hotel into a schema error, see refusal().
+    callTool: (params) => client.request({ method: "tools/call", params }, CallToolResultSchema),
+  };
+  await createExampleServer(upstream).connect(new StdioServerTransport());
+}
+
+// Connect only when the file is started directly, never when the test imports it.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await startStdioServer();
+}

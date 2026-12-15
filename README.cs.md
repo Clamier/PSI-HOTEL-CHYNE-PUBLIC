@@ -1,6 +1,6 @@
-# MCP server Psího hotelu Chýně
+**[README-EN](README.md)** | **[README-CZ](README.cs.md)** | **[PolyForm Strict 1.0.0 license](LICENSE)**
 
-[English](README.md) | Česky
+# MCP server Psího hotelu Chýně
 
 Psí hotel Chýně se nachází v Chýni u Prahy v České republice. Jeho veřejný server využívá protokol MCP (Model Context Protocol) a poskytuje informace o hotelu, ověřuje dostupnost, počítá orientační ceny a odesílá nezávazné poptávky.
 
@@ -25,6 +25,49 @@ Psí hotel Chýně se nachází v Chýni u Prahy v České republice. Jeho veře
 Aktuální ceny zjistíte pomocí `get_hotel_info`.
 
 **Nevolejte `send_inquiry` na zkoušku. Nástroj odešle hotelu skutečnou poptávku.**
+
+## Jak vypadají odpovědi
+
+Ukázky odpovědí z 15. prosince 2026. Server vrací vždy aktuální údaje.
+
+**`get_hotel_info`**, pokoje:
+
+| Pokoj | Cena za 24 hodin | Počet psů v ceně | Procházky denně | Denní fotka |
+| --- | --- | --- | --- | --- |
+| Classic | 550 Kč | 1 | 0 | Ne |
+| Premium | 650 Kč | 1 | 1 | Ano |
+| Suite | 1 100 Kč | 2 | 0 | Ne |
+| VIP (celý dům, vše v ceně) | 2 200 Kč | 2 | 2 | Ano |
+
+**`check_availability`**, 14. až 16. února 2027 (server odpovídá anglicky):
+
+> No full or closed day in this range. Occupancy: low. [...] Nothing is reserved.
+
+**`get_price_quote`**, jeden pes, 14. až 16. února 2027:
+
+> Indicative price for 1 dog(s), 2027-02-14 to 2027-02-16: Classic 1 100 to 2 310 Kč; Premium 1 300 to 2 510 Kč; VIP 4 400 Kč. [...] The price is indicative and nothing is reserved.
+
+Cena je rozpětí, protože dotaz neuvedl velikost psa ani údaj o hárání.
+
+## Bezpečné vyzkoušení: ukázkový server
+
+Ve složce [example-server](example-server) je malý MCP server, který běží na vašem počítači. Na pokoje, ceny a obsazenost se ptá živého serveru, takže uvidíte skutečné údaje. `send_inquiry` v něm odeslání jen předstírá: hotelu se nic neodešle a nic se neuloží.
+
+Potřebujete Node.js 20 nebo novější.
+
+```sh
+cd example-server
+npm ci --ignore-scripts
+```
+
+Potom ho přidejte do svého klienta MCP jako místní server (stdio) s úplnou cestou k souboru:
+
+```json
+{
+  "command": "node",
+  "args": ["/cesta/k/example-server/server.mjs"]
+}
+```
 
 ## Přidání serveru do klienta MCP
 
@@ -81,6 +124,10 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 - [Parametry nástrojů a jejich odpovědi](docs/tools.md)
 - [English version](README.md)
 
+## Zpětná vazba a příspěvky
+
+Chybu nebo nápad pošlete přes [issues](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues). Jak poslat změnu, je v [CONTRIBUTING.md](CONTRIBUTING.md), jak nahlásit bezpečnostní problém v [SECURITY.md](SECURITY.md) a co se změnilo v [CHANGELOG.md](CHANGELOG.md).
+
 ## Licence
 
-Na dokumentaci se vztahuje licence Apache-2.0. Viz LICENSE.
+Copyright © 2026 Psí hotel Chýně. Pod licencí PolyForm Strict License 1.0.0, viz [LICENSE](LICENSE): jen nekomerční použití, bez předávání dál a bez upravených verzí. Na název, logo a fotky hotelu se licence nevztahuje. Vyhrazená práva, svolení navíc, podmínky používání živého serveru a omezení odpovědnosti jsou v [NOTICE.md](NOTICE.md).
