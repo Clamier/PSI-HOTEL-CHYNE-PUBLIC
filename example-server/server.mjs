@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+// SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Psí hotel Chýně, https://psihotelchyne.cz
-// Licence text: ../LICENSE, reserved rights: ../NOTICE.md
+// Additional terms under section 7 of the licence: see ../NOTICE.md
 
 // Example MCP server for Psí hotel Chýně, a dog hotel near Prague.
 // It forwards three read-only tools to the hotel's public MCP server, so the user
@@ -43,7 +43,7 @@ const refusal = (content) => ({ content, isError: true });
 // so the test can pass a fake instead of a live connection.
 export function createExampleServer(upstream) {
   const server = new Server(
-    { name: "psi-hotel-chyne-example", version: "1.0.0" },
+    { name: "psi-hotel-chyne-example", version: "1.0.1" },
     {
       capabilities: { tools: {} },
       instructions:
@@ -106,7 +106,7 @@ function markSimulation(tool) {
 }
 
 async function startStdioServer() {
-  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.0.0" });
+  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.0.1" });
   try {
     await client.connect(new StreamableHTTPClientTransport(new URL(HOTEL_URL)));
   } catch {

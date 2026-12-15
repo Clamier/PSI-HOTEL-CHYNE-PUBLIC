@@ -1,4 +1,4 @@
-**[README-EN](README.md)** | **[README-CZ](README.cs.md)** | **[PolyForm Strict 1.0.0 license](LICENSE)**
+**[README-EN](README.md)** | **[README-CZ](README.cs.md)** | **[AGPL-3.0 license](LICENSE)**
 
 # MCP server Psího hotelu Chýně
 
@@ -130,4 +130,4 @@ Chybu nebo nápad pošlete přes [issues](https://github.com/Psi-Hotel-Chyne/PSI
 
 ## Licence
 
-Copyright © 2026 Psí hotel Chýně. Pod licencí PolyForm Strict License 1.0.0, viz [LICENSE](LICENSE): jen nekomerční použití, bez předávání dál a bez upravených verzí. Na název, logo a fotky hotelu se licence nevztahuje. Vyhrazená práva, svolení navíc, podmínky používání živého serveru a omezení odpovědnosti jsou v [NOTICE.md](NOTICE.md).
+Copyright © 2026 Psí hotel Chýně. Pod licencí GNU Affero General Public License, pouze verze 3, viz [LICENSE](LICENSE): kdo sdílí upravenou verzi nebo ji dá druhým k používání přes síť, zveřejní její zdrojový kód pod stejnou licencí. Na název, logo a fotky hotelu se licence nevztahuje. Dodatečné podmínky, podmínky používání živého serveru a omezení odpovědnosti jsou v [NOTICE.md](NOTICE.md).

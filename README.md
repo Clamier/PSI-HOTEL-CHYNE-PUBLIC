@@ -1,4 +1,4 @@
-**[README-EN](README.md)** | **[README-CZ](README.cs.md)** | **[PolyForm Strict 1.0.0 license](LICENSE)**
+**[README-EN](README.md)** | **[README-CZ](README.cs.md)** | **[AGPL-3.0 license](LICENSE)**
 
 [![Better Stack Badge](https://incidents.betterstack.com/status-badges/v1/monitor/37bc9.svg)](https://incidents.betterstack.com/?utm_source=status_badge)
 # Psí hotel Chýně MCP server
@@ -131,4 +131,4 @@ Report a bug or send an idea through [issues](https://github.com/Psi-Hotel-Chyne
 
 ## Licence
 
-Copyright © 2026 Psí hotel Chýně. Licensed under the PolyForm Strict License 1.0.0, see [LICENSE](LICENSE): noncommercial use only, no passing on and no changed versions. The name, logo and photos of the hotel are not licensed. Reserved rights, additional permissions, the terms for using the live server and the limits of liability are in [NOTICE.md](NOTICE.md).
+Copyright © 2026 Psí hotel Chýně. Licensed under the GNU Affero General Public License, version 3 only, see [LICENSE](LICENSE): whoever shares a changed version, or lets others use it over a network, publishes its source code under the same licence. The name, logo and photos of the hotel are not licensed. Additional terms, the terms for using the live server and the limits of liability are in [NOTICE.md](NOTICE.md).

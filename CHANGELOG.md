@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). The version belongs to the example server and the documentation in this repository, not to the hotel's live server.
 
+## 1.0.1 (2026-12-15)
+
+- Licence changed from PolyForm Strict 1.0.0 to AGPL-3.0-only, so that documentation services recognise it. The example server works as before.
+
+No known vulnerability was fixed in this version.
+
 ## 1.0.0 (2026-12-15)
 
 - New example server: reads live rooms, prices and availability, only simulates an inquiry.
