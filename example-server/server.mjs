@@ -5,8 +5,8 @@
 // Example MCP server for Psí hotel Chýně, a dog hotel near Prague.
 // It forwards three read-only tools to the hotel's public MCP server, so the user
 // sees live rooms, prices and availability. The fourth tool, send_inquiry, is only
-// simulated. One safety rule holds the whole file: the inquiry never leaves the
-// computer.
+// simulated. Two safety rules hold the whole file: the inquiry never leaves the
+// computer, and a read-only call with a parameter its tool does not know is refused.
 
 import { pathToFileURL } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -22,7 +22,12 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 
 const HOTEL_URL = "https://psihotelchyne.cz/mcp";
-const READ_ONLY_TOOLS = ["get_hotel_info", "check_availability", "get_price_quote"];
+// An assistant may add personal data the tool never asked for; it must not leave the computer.
+const READ_ONLY_TOOLS = new Map([
+  ["get_hotel_info", []],
+  ["check_availability", ["service", "variant", "from", "to", "dogs", "sizes", "bite"]],
+  ["get_price_quote", ["service", "variant", "from", "to", "dogs", "sizes", "bite", "heat"]],
+]);
 const INQUIRY_TOOL = "send_inquiry";
 
 const SIMULATION_PREFIX = "SIMULATION: this example never sends anything to the hotel. ";
@@ -39,11 +44,17 @@ const text = (value) => ({ content: [{ type: "text", text: value }] });
 // show a schema error instead of the reason.
 const refusal = (content) => ({ content, isError: true });
 
+function unknownParameter(allowed) {
+  return allowed.length > 0
+    ? `Unknown parameter, nothing was sent to the hotel. This tool takes only: ${allowed.join(", ")}.`
+    : "Unknown parameter, nothing was sent to the hotel. This tool takes no parameters.";
+}
+
 // Build the server. `upstream` needs only listTools() and callTool({ name, arguments }),
 // so the test can pass a fake instead of a live connection.
 export function createExampleServer(upstream) {
   const server = new Server(
-    { name: "psi-hotel-chyne-example", version: "1.0.3" },
+    { name: "psi-hotel-chyne-example", version: "1.0.4" },
     {
       capabilities: { tools: {} },
       instructions:
@@ -75,8 +86,13 @@ export function createExampleServer(upstream) {
       };
     }
 
-    if (!READ_ONLY_TOOLS.includes(name)) {
+    if (!READ_ONLY_TOOLS.has(name)) {
       throw new McpError(ErrorCode.InvalidParams, "Unknown tool");
+    }
+
+    const allowed = READ_ONLY_TOOLS.get(name);
+    if (Object.keys(args).some((key) => !allowed.includes(key))) {
+      return refusal(text(unknownParameter(allowed)).content);
     }
 
     try {
@@ -91,7 +107,7 @@ export function createExampleServer(upstream) {
 }
 
 function isKnownTool(tool) {
-  return tool.name === INQUIRY_TOOL || READ_ONLY_TOOLS.includes(tool.name);
+  return tool.name === INQUIRY_TOOL || READ_ONLY_TOOLS.has(tool.name);
 }
 
 // The hotel's send_inquiry would send a real inquiry, so it is relabelled and marked
@@ -106,7 +122,7 @@ function markSimulation(tool) {
 }
 
 async function startStdioServer() {
-  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.0.3" });
+  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.0.4" });
   try {
     await client.connect(new StreamableHTTPClientTransport(new URL(HOTEL_URL)));
   } catch {

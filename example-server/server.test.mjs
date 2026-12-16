@@ -143,3 +143,51 @@ test("send_inquiry is only simulated and keeps the caller's data out", async () 
     await server.close();
   }
 });
+
+test("a read-only tool with an unknown parameter never reaches the hotel", async () => {
+  const upstream = createFakeUpstream();
+  const { client, server } = await connectThroughMemory(upstream);
+  try {
+    const availability = {
+      service: "stay",
+      variant: "classic",
+      from: "2027-02-14",
+      to: "2027-02-16",
+      dogs: 1,
+      sizes: ["medium"],
+      bite: ["no"],
+    };
+    const quote = { ...availability, heat: ["no"] };
+    const info = {};
+
+    for (const [name, args] of [
+      ["get_hotel_info", info],
+      ["check_availability", availability],
+      ["get_price_quote", quote],
+    ]) {
+      const result = await client.callTool({
+        name,
+        arguments: { ...args, email: "test@example.com" },
+      });
+      assert.equal(result.isError, true);
+      assert.match(result.content[0].text, /Unknown parameter/);
+      assert.equal(result.structuredContent, undefined);
+      const answer = JSON.stringify(result);
+      assert.equal(answer.includes("test@example.com"), false);
+      assert.equal(answer.includes("email"), false);
+    }
+    assert.deepEqual(upstream.calls, []);
+
+    await client.callTool({ name: "get_price_quote", arguments: quote });
+    await client.callTool({ name: "check_availability", arguments: availability });
+    await client.callTool({ name: "get_hotel_info", arguments: info });
+    assert.deepEqual(upstream.calls, [
+      { name: "get_price_quote", arguments: quote },
+      { name: "check_availability", arguments: availability },
+      { name: "get_hotel_info", arguments: info },
+    ]);
+  } finally {
+    await client.close();
+    await server.close();
+  }
+});

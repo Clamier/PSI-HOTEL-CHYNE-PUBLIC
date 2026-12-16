@@ -26,6 +26,8 @@ Aktuální ceny zjistíte pomocí `get_hotel_info`.
 
 **Nevolejte `send_inquiry` na zkoušku. Nástroj odešle hotelu skutečnou poptávku.**
 
+Poptávka obsahuje osobní údaje. Jak s nimi hotel nakládá, najdete v [zásadách ochrany osobních údajů](https://psihotelchyne.cz/soukromi).
+
 ## Jak vypadají odpovědi
 
 Ukázky odpovědí z 15. prosince 2026. Server vrací vždy aktuální údaje.
@@ -38,6 +40,8 @@ Ukázky odpovědí z 15. prosince 2026. Server vrací vždy aktuální údaje.
 | Premium | 650 Kč | 1 | 1 | Ano |
 | Suite | 1 100 Kč | 2 | 0 | Ne |
 | VIP (celý dům, vše v ceně) | 2 200 Kč | 2 | 2 | Ano |
+
+Procházka navíc nad počet v tabulce stojí 200 Kč za psa, a to u všech pokojů včetně VIP.
 
 **`check_availability`**, 14. až 16. února 2027 (server odpovídá anglicky):
 
@@ -81,6 +85,8 @@ V klientovi MCP přidejte vzdálený server, vyberte Streamable HTTP a zadejte a
 
 ## Příklady požadavků HTTP
 
+Knihovna pro klienty MCP tyto kroky udělá sama.
+
 ### Inicializace
 
 ```sh
@@ -90,12 +96,25 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
   --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"example-client","version":"1.0.0"}}}'
 ```
 
+### Potvrzení inicializace
+
+```sh
+curl --request POST 'https://psihotelchyne.cz/mcp' \
+  --header 'Content-Type: application/json' \
+  --header 'Accept: application/json, text/event-stream' \
+  --header 'MCP-Protocol-Version: 2025-06-18' \
+  --data '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+```
+
+Server odpoví kódem 202 bez těla.
+
 ### Výpis nástrojů
 
 ```sh
 curl --request POST 'https://psihotelchyne.cz/mcp' \
   --header 'Content-Type: application/json' \
   --header 'Accept: application/json, text/event-stream' \
+  --header 'MCP-Protocol-Version: 2025-06-18' \
   --data '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
 ```
 
@@ -105,6 +124,7 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 curl --request POST 'https://psihotelchyne.cz/mcp' \
   --header 'Content-Type: application/json' \
   --header 'Accept: application/json, text/event-stream' \
+  --header 'MCP-Protocol-Version: 2025-06-18' \
   --data '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_price_quote","arguments":{"from":"2027-02-14","to":"2027-02-16","dogs":1}}}'
 ```
 
@@ -113,7 +133,7 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 - Server používejte jen na žádost osoby, která chce zjistit informace o službách hotelu pro svého psa nebo některou z nich poptat.
 - Než zavoláte `send_inquiry`, ukažte dané osobě souhrn poptávky a požádejte o výslovný souhlas. Až po jeho udělení nastavte `confirmedByUser` na `true`.
 - Vyžádejte si telefonní číslo a e-mailovou adresu dané osoby. Oba údaje jsou povinné. Nikdy si je nevymýšlejte.
-- Údaje o psovi, včetně povahy, kousání, hárání a očkování, přebírejte přímo od dané osoby. Pole vyplňujte jen podle údajů, které vám sdělila.
+- Údaje o psovi, včetně povahy, kousání, hárání a očkování, přebírejte přímo od dané osoby. `send_inquiry` nemá pole pro očkování, uveďte ho v `message`. Pole vyplňujte jen podle údajů, které vám sdělila.
 - Zeptejte se, zda chce daná osoba dostávat novinky hotelu e-mailem. Pokud je odmítne, nastavte `newsletterOptOut` na `true`.
 - Poptávku odešlete jednou. Pokud ji server odmítne, řiďte se jeho pokyny k opravě polí nebo k tomu, jak dlouho počkat před dalším pokusem.
 - Cenová rozpětí uvádějte jako orientační. Konečnou cenu potvrdí hotel.
@@ -123,6 +143,8 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 
 - [Parametry nástrojů a jejich odpovědi](docs/tools.md)
 - [Změny živého serveru podle verzí (anglicky)](docs/server-changelog.md)
+- [OpenAPI dokument stejných služeb jako REST API](https://psihotelchyne.cz/api/ai/openapi.json)
+- [Záznam v MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) (`cz.psihotelchyne/dog-hotel`)
 - [English version](README.md)
 
 ## Zpětná vazba a příspěvky
@@ -131,4 +153,4 @@ Chybu nebo nápad pošlete přes [issues](https://github.com/Psi-Hotel-Chyne/PSI
 
 ## Licence
 
-Copyright © 2026 Psí hotel Chýně. Pod licencí GNU Affero General Public License, pouze verze 3, viz [LICENSE](LICENSE): kdo sdílí upravenou verzi nebo ji dá druhým k používání přes síť, zveřejní její zdrojový kód pod stejnou licencí. Na název, logo a fotky hotelu se licence nevztahuje. Dodatečné podmínky, podmínky používání živého serveru a omezení odpovědnosti jsou v [NOTICE.md](NOTICE.md).
+Copyright © 2026 Psí hotel Chýně. Pod licencí GNU Affero General Public License, pouze verze 3, viz [LICENSE](LICENSE): kdo sdílí kopii, i upravenou, dá jejím příjemcům zdrojový kód pod stejnou licencí. Kdo dá upravenou verzi druhým k používání přes síť, nabídne zdrojový kód těmto uživatelům. Na název, logo a fotky hotelu se licence nevztahuje. Dodatečné podmínky, podmínky používání živého serveru a omezení odpovědnosti jsou v [NOTICE.md](NOTICE.md).

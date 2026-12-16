@@ -2,6 +2,14 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). The version belongs to the example server and the documentation in this repository, not to the hotel's live server. Changes of the live server are in [docs/server-changelog.md](docs/server-changelog.md).
 
+## 1.0.4 (2026-12-16)
+
+- Example server: a call of a read-only tool with a parameter the tool does not know is refused before anything is sent to the hotel. Until now the extra parameter was passed on, so personal data an assistant added by mistake could leave the computer.
+- README: the HTTP examples confirm the initialization and send the `MCP-Protocol-Version` header. Added links to the privacy policy, the OpenAPI document and the MCP Registry, the price of an extra walk and where to write the vaccination.
+- Licence summary in README and NOTICE: the source code goes to the recipients and network users, as the licence says. The licence itself is the same.
+- NOTICE: the additional permission for the documentation names embeddings and RAG.
+- Tests run in GitHub Actions, Dependabot watches the dependencies and each version from this one on gets a GitHub release.
+
 ## 1.0.3 (2026-12-16)
 
 - [Tool parameters and responses](docs/tools.md): added the nested output fields of `get_hotel_info`, `check_availability` and `get_price_quote`.

@@ -27,6 +27,8 @@ Use `get_hotel_info` for current prices.
 
 **Do not call `send_inquiry` to test. It sends a real inquiry to the hotel.**
 
+An inquiry contains personal data, and how the hotel handles it is described in the [privacy policy](https://psihotelchyne.cz/en/soukromi).
+
 ## What the answers look like
 
 These are sample answers of 15 December 2026. The server always returns the current values.
@@ -39,6 +41,8 @@ These are sample answers of 15 December 2026. The server always returns the curr
 | Premium | 650 CZK | 1 | 1 | Yes |
 | Suite | 1,100 CZK | 2 | 0 | No |
 | VIP (the whole house, all-inclusive) | 2,200 CZK | 2 | 2 | Yes |
+
+An extra walk above the number included in the room costs 200 CZK per dog in every room, including VIP.
 
 **`check_availability`**, 14 to 16 February 2027:
 
@@ -82,6 +86,8 @@ Add a remote server in your MCP client, select Streamable HTTP and set its URL a
 
 ## HTTP examples
 
+An MCP client library does these steps itself.
+
 ### Initialize
 
 ```sh
@@ -91,12 +97,25 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
   --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"example-client","version":"1.0.0"}}}'
 ```
 
+### Confirm the initialization
+
+```sh
+curl --request POST 'https://psihotelchyne.cz/mcp' \
+  --header 'Content-Type: application/json' \
+  --header 'Accept: application/json, text/event-stream' \
+  --header 'MCP-Protocol-Version: 2025-06-18' \
+  --data '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+```
+
+The server answers 202 with an empty body.
+
 ### List tools
 
 ```sh
 curl --request POST 'https://psihotelchyne.cz/mcp' \
   --header 'Content-Type: application/json' \
   --header 'Accept: application/json, text/event-stream' \
+  --header 'MCP-Protocol-Version: 2025-06-18' \
   --data '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
 ```
 
@@ -106,6 +125,7 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 curl --request POST 'https://psihotelchyne.cz/mcp' \
   --header 'Content-Type: application/json' \
   --header 'Accept: application/json, text/event-stream' \
+  --header 'MCP-Protocol-Version: 2025-06-18' \
   --data '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_price_quote","arguments":{"from":"2027-02-14","to":"2027-02-16","dogs":1}}}'
 ```
 
@@ -114,7 +134,7 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 - Use the server only when a person asks you to look into the hotel's services for their dog or to ask the hotel for one of those services.
 - Show the person a summary of the inquiry and get a clear yes before calling `send_inquiry`. Set `confirmedByUser` to `true` only after that approval.
 - Ask for the person's phone number and e-mail address. Both are required. Never invent them.
-- Use only facts the person gives you about the dog, including temperament, biting, heat and vaccination. Fill a field only with what the person told you.
+- Use only facts the person gives you about the dog, including temperament, biting, heat and vaccination. `send_inquiry` has no field for vaccination; put it in `message`. Fill a field only with what the person told you.
 - Ask whether the person wants the hotel's news e-mails. Set `newsletterOptOut` to `true` if they decline.
 - Send the inquiry once. If the server refuses it, follow its instructions on which fields to fix or how long to wait before trying again.
 - Present price ranges as estimates. The hotel confirms the final price.
@@ -124,6 +144,8 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 
 - [Tool parameters and responses](docs/tools.md)
 - [Changes of the live server by version](docs/server-changelog.md)
+- [OpenAPI document of the same services as a REST API](https://psihotelchyne.cz/api/ai/openapi.json)
+- [MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) (`cz.psihotelchyne/dog-hotel`)
 - [Česká verze](README.cs.md)
 
 ## Feedback and contributions
@@ -132,6 +154,6 @@ Report a bug or send an idea through [issues](https://github.com/Psi-Hotel-Chyne
 
 ## Licence
 
-Copyright © 2026 Psí hotel Chýně. Licensed under the GNU Affero General Public License, version 3 only, see [LICENSE](LICENSE): whoever shares a changed version, or lets others use it over a network, publishes its source code under the same licence. The name, logo and photos of the hotel are not licensed. Additional terms, the terms for using the live server and the limits of liability are in [NOTICE.md](NOTICE.md).
+Copyright © 2026 Psí hotel Chýně. Licensed under the GNU Affero General Public License, version 3 only, see [LICENSE](LICENSE): whoever shares a copy, changed or not, gives its recipients the source code under the same licence. Whoever lets others use a changed version over a network offers the source code to those users. The name, logo and photos of the hotel are not licensed. Additional terms, the terms for using the live server and the limits of liability are in [NOTICE.md](NOTICE.md).
 
 made by Claimer and Claude and Codex.
