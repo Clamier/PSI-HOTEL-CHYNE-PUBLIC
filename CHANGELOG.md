@@ -5,6 +5,7 @@ Versions follow [Semantic Versioning](https://semver.org/). The version belongs 
 ## 1.2.0 (2026-12-16)
 
 - Added a start page in English and Czech and `docs/docs.json`, so the `docs` folder can be published as a documentation site.
+- Published the documentation in the [GitHub wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/wiki) too, generated from the files of this repository, and linked it from both READMEs.
 - Fixed the sample offer in both guides for AI agents: GitHub hid placeholders written in angle brackets.
 - Corrected the description of `get_price_quote` in both READMEs: it also gives a price for a service without rooms.
 

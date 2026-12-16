@@ -148,6 +148,7 @@ For a step-by-step conversation, see the [guide for AI agents](docs/agent-guide.
 - [Tool parameters and responses](docs/tools.md)
 - [Changes of the live server by version](docs/server-changelog.md)
 - [OpenAPI document of the same services as a REST API](https://psihotelchyne.cz/api/ai/openapi.json)
+- [This documentation in the wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/wiki)
 - [MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) (`cz.psihotelchyne/dog-hotel`)
 - [Česká verze](README.cs.md)
 

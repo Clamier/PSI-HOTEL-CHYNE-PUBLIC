@@ -147,6 +147,7 @@ Postup rozhovoru najdete v [průvodci pro agenty AI](docs/agent-guide.cs.md).
 - [Parametry nástrojů a jejich odpovědi](docs/tools.md)
 - [Změny živého serveru podle verzí (anglicky)](docs/server-changelog.md)
 - [OpenAPI dokument stejných služeb jako REST API](https://psihotelchyne.cz/api/ai/openapi.json)
+- [Tato dokumentace ve wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/wiki)
 - [Záznam v MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) (`cz.psihotelchyne/dog-hotel`)
 - [English version](README.md)
 
