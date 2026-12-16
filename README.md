@@ -20,7 +20,7 @@ Psí hotel Chýně is a dog hotel in Chýně near Prague, Czech Republic. Its pu
 | --- | --- | --- | --- |
 | `get_hotel_info` | Hotel information | Yes | Returns the hotel's services, its rooms with their prices per 24 hours in CZK, the dog size classes, the season rule and surcharges, contact details and links to the inquiry form, price list and terms. |
 | `check_availability` | Check availability | Yes | Tells which days of a date range are full or closed for a service. |
-| `get_price_quote` | Get an indicative price quote | Yes | Gives an indicative price per room (a range from czk to czkMax) for dates, a number of dogs and, when known, the size, heat answer and aggression-to-dogs answer of each dog, together with the availability of the same dates. |
+| `get_price_quote` | Get an indicative price quote | Yes | Gives an indicative price (a range from czk to czkMax) per offered room, or for a service without rooms, for dates, a number of dogs and, when known, the size, heat answer and aggression-to-dogs answer of each dog, together with the availability of the same dates. |
 | `send_inquiry` | Send a non-binding inquiry | No | Sends a non-binding inquiry to the hotel for the person you act for. |
 
 Use `get_hotel_info` for current prices.

@@ -1,6 +1,6 @@
 # Guide for AI agents
 
-[Česky](agent-guide.cs.md)
+[Česky](./agent-guide.cs.md)
 
 This guide helps you advise a person who has asked about the hotel's services for their dog. It deliberately gives no prices, limits or conditions because they change. Use current sources.
 
@@ -47,13 +47,13 @@ For a meeting, ask `check_availability` for one day at a time, because `takenHou
 
 Use the person's language. Give the dates, room and indicative range in CZK, explain what determines the final price and what is still unknown, and say that nothing is reserved. For example:
 
-> For <dates>, <room> has an indicative price of <price range> CZK. The hotel confirms the final price after <remaining details>. <unknowns> still need an answer. Nothing is reserved.
+> For [dates], [room] has an indicative price of [price range] CZK. The hotel confirms the final price after [remaining details]. [unknowns] still need an answer. Nothing is reserved.
 
 ## Before the inquiry
 
-Ask for the person's name, phone number and e-mail after they decide to inquire. Collect the service, dates, room where applicable, dogs' details, times where needed, and any questions or special needs. When the answer in `bite` is yes, ask the question of `biteDog` too. For more dogs than the tool reads records for, the hotel settles the details by phone; see [tool parameters](tools.md). Use only details the person supplied. Ask about news e-mails. If the person declines, set `newsletterOptOut` to true. False or omission records no new choice and keeps any earlier preference.
+Ask for the person's name, phone number and e-mail after they decide to inquire. Collect the service, dates, room where applicable, dogs' details, times where needed, and any questions or special needs. When the answer in `bite` is yes, ask the question of `biteDog` too. For more dogs than the tool reads records for, the hotel settles the details by phone; see [tool parameters](./tools.md). Use only details the person supplied. Ask about news e-mails. If the person declines, set `newsletterOptOut` to true. False or omission records no new choice and keeps any earlier preference.
 
-Put vaccination, special needs and the other facts without a field of their own into `message`, observing the length described in [tool parameters](tools.md). Set `language` to the person's language when supported. Include `promoCode` only when the person supplied it. Show a summary including contact details, service, dates, room, dogs, times, message, promotion and newsletter choice as applicable. Get a clear yes before calling `send_inquiry`, and set `confirmedByUser` to true only then. If anything changes after that yes and before the call, show the updated summary and obtain a new yes. Do not correct or extend an inquiry already sent by sending another one; give the person the hotel contact.
+Put vaccination, special needs and the other facts without a field of their own into `message`, observing the length described in [tool parameters](./tools.md). Set `language` to the person's language when supported. Include `promoCode` only when the person supplied it. Show a summary including contact details, service, dates, room, dogs, times, message, promotion and newsletter choice as applicable. Get a clear yes before calling `send_inquiry`, and set `confirmedByUser` to true only then. If anything changes after that yes and before the call, show the updated summary and obtain a new yes. Do not correct or extend an inquiry already sent by sending another one; give the person the hotel contact.
 
 ## After the inquiry
 

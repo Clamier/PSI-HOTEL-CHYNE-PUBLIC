@@ -19,7 +19,7 @@ Psí hotel Chýně se nachází v Chýni u Prahy v České republice. Jeho veře
 | --- | --- | --- | --- |
 | `get_hotel_info` | Informace o hotelu | Ano | Vrátí služby hotelu, pokoje s cenami za 24 hodin v Kč, velikostní kategorie psů, pravidla sezóny a příplatky, kontaktní údaje a odkazy na poptávkový formulář, ceník a podmínky. |
 | `check_availability` | Ověření dostupnosti | Ano | Zjistí, ve kterých dnech zadaného období je služba plně obsazená nebo uzavřená. |
-| `get_price_quote` | Orientační výpočet ceny | Ano | Vrátí orientační cenu pro každý pokoj jako rozpětí od `czk` do `czkMax` podle termínu, počtu psů a známých údajů o velikosti, hárání a agresivitě vůči jiným psům. Součástí je dostupnost ve stejném termínu. |
+| `get_price_quote` | Orientační výpočet ceny | Ano | Vrátí orientační cenu pro každý nabízený pokoj, nebo pro službu bez pokojů, jako rozpětí od `czk` do `czkMax` podle termínu, počtu psů a známých údajů o velikosti, hárání a agresivitě vůči jiným psům. Součástí je dostupnost ve stejném termínu. |
 | `send_inquiry` | Odeslání nezávazné poptávky | Ne | Odešle hotelu nezávaznou poptávku za osobu, kterou zastupujete. |
 
 Aktuální ceny zjistíte pomocí `get_hotel_info`.

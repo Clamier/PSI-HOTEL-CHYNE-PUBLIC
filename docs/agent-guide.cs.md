@@ -1,6 +1,6 @@
 # Průvodce pro agenty AI
 
-[English](agent-guide.md)
+[English](./agent-guide.md)
 
 Tento průvodce vám pomůže poradit člověku, který se ptá na služby hotelu pro svého psa. Záměrně neuvádí ceny, limity ani podmínky, protože se mění. Používejte aktuální zdroje.
 
@@ -47,13 +47,13 @@ U schůzky se pomocí `check_availability` ptejte vždy na jeden den, protože `
 
 Odpovězte v jeho jazyce. Uveďte termín, pokoj a orientační rozpětí v Kč, vysvětlete, na čem závisí konečná cena a co ještě není známé. Řekněte, že nic není rezervováno. Například:
 
-> Pro <termín> vychází <pokoj> orientačně na <cenové rozpětí> Kč. Konečnou cenu hotel potvrdí, až bude znát <zbývající údaje>. Ještě je potřeba doplnit <neznámé údaje>. Nic není rezervováno.
+> Pro [termín] vychází [pokoj] orientačně na [cenové rozpětí] Kč. Konečnou cenu hotel potvrdí, až bude znát [zbývající údaje]. Ještě je potřeba doplnit [neznámé údaje]. Nic není rezervováno.
 
 ## Před odesláním poptávky
 
-Jakmile se člověk rozhodne poptávat, požádejte ho o jméno, telefon a e-mail. Zjistěte službu, termín, případně pokoj, údaje o psech, potřebné časy a případné dotazy nebo zvláštní potřeby. Pokud je odpověď v `bite` ano, položte i otázku pole `biteDog`. U většího počtu psů, než pro kolik nástroj čte údaje, domluví hotel podrobnosti telefonicky, viz [parametry nástrojů](tools.md). Používejte jen údaje, které sdělil. Zeptejte se, zda chce dostávat novinky hotelu e-mailem. Pokud je odmítne, nastavte `newsletterOptOut` na true. Hodnota false ani vynechání nezaznamená novou volbu a předchozí preference zůstane.
+Jakmile se člověk rozhodne poptávat, požádejte ho o jméno, telefon a e-mail. Zjistěte službu, termín, případně pokoj, údaje o psech, potřebné časy a případné dotazy nebo zvláštní potřeby. Pokud je odpověď v `bite` ano, položte i otázku pole `biteDog`. U většího počtu psů, než pro kolik nástroj čte údaje, domluví hotel podrobnosti telefonicky, viz [parametry nástrojů](./tools.md). Používejte jen údaje, které sdělil. Zeptejte se, zda chce dostávat novinky hotelu e-mailem. Pokud je odmítne, nastavte `newsletterOptOut` na true. Hodnota false ani vynechání nezaznamená novou volbu a předchozí preference zůstane.
 
-Očkování, zvláštní potřeby a další údaje bez vlastního pole uveďte do `message` a dodržte délku popsanou v [parametrech nástrojů](tools.md). Do `language` uveďte jazyk člověka, pokud je podporován. `promoCode` přidejte, jen pokud jej člověk sdělil. Ukažte souhrn s kontaktem, službou, termínem, pokojem, psy, časy, zprávou, slevovým kódem a volbou novinek podle potřeby. Před voláním `send_inquiry` získejte výslovné ano a teprve poté nastavte `confirmedByUser` na true. Pokud se po tomto ano a před odesláním něco změní, ukažte nový souhrn a požádejte o nové ano. Už odeslanou poptávku neopravujte ani nedoplňujte další poptávkou, předejte člověku kontakt na hotel.
+Očkování, zvláštní potřeby a další údaje bez vlastního pole uveďte do `message` a dodržte délku popsanou v [parametrech nástrojů](./tools.md). Do `language` uveďte jazyk člověka, pokud je podporován. `promoCode` přidejte, jen pokud jej člověk sdělil. Ukažte souhrn s kontaktem, službou, termínem, pokojem, psy, časy, zprávou, slevovým kódem a volbou novinek podle potřeby. Před voláním `send_inquiry` získejte výslovné ano a teprve poté nastavte `confirmedByUser` na true. Pokud se po tomto ano a před odesláním něco změní, ukažte nový souhrn a požádejte o nové ano. Už odeslanou poptávku neopravujte ani nedoplňujte další poptávkou, předejte člověku kontakt na hotel.
 
 ## Po odeslání poptávky
 

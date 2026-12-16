@@ -2,6 +2,14 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). The version belongs to the example server and the documentation in this repository, not to the hotel's live server. Changes of the live server are in [docs/server-changelog.md](docs/server-changelog.md).
 
+## 1.2.0 (2026-12-16)
+
+- Added a start page in English and Czech and `docs/docs.json`, so the `docs` folder can be published as a documentation site.
+- Fixed the sample offer in both guides for AI agents: GitHub hid placeholders written in angle brackets.
+- Corrected the description of `get_price_quote` in both READMEs: it also gives a price for a service without rooms.
+
+No known vulnerability was fixed in this version.
+
 ## 1.1.1 (2026-12-16)
 
 - README: the sample price answer shows the price list in force since 16 December 2026.
