@@ -1,5 +1,7 @@
 **[README-EN](README.md)** | **[README-CZ](README.cs.md)** | **[AGPL-3.0 license](LICENSE)**
 
+[![Pokoje Classic, Premium, Suite a VIP, ceny za 24 hodin, příplatky podle hmotnosti psa a pravidla účtování](assets/rooms.webp)](https://psihotelchyne.cz/cenik)
+
 # MCP server Psího hotelu Chýně
 
 Psí hotel Chýně se nachází v Chýni u Prahy v České republice. Jeho veřejný server využívá protokol MCP (Model Context Protocol) a poskytuje informace o hotelu, ověřuje dostupnost, počítá orientační ceny a odesílá nezávazné poptávky.
