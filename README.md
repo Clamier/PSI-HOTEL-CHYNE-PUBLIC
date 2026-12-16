@@ -133,3 +133,5 @@ Report a bug or send an idea through [issues](https://github.com/Psi-Hotel-Chyne
 ## Licence
 
 Copyright © 2026 Psí hotel Chýně. Licensed under the GNU Affero General Public License, version 3 only, see [LICENSE](LICENSE): whoever shares a changed version, or lets others use it over a network, publishes its source code under the same licence. The name, logo and photos of the hotel are not licensed. Additional terms, the terms for using the live server and the limits of liability are in [NOTICE.md](NOTICE.md).
+
+made by Claimer and Claude and Codex.
