@@ -191,3 +191,33 @@ test("a read-only tool with an unknown parameter never reaches the hotel", async
     await server.close();
   }
 });
+
+test("invalid values stay local even under allowed parameter names", async () => {
+  const upstream = createFakeUpstream();
+  const { client, server } = await connectThroughMemory(upstream);
+  try {
+    const dates = { from: "2028-02-29", to: "2028-03-01" };
+    const contact = INQUIRY_FIELDS.email;
+    for (const name of ["check_availability", "get_price_quote"]) {
+      for (const invalid of [
+        { from: contact }, { to: "2027-02-29" }, { to: dates.to + contact },
+        { dogs: INQUIRY_FIELDS }, { dogs: 1.5 }, { service: contact },
+        { variant: contact }, { sizes: ["small", INQUIRY_FIELDS] },
+        { bite: ["no", contact] }, { sizes: "medium" },
+        ...(name === "get_price_quote" ? [{ heat: [contact] }] : []),
+      ]) {
+        const result = await client.callTool({ name, arguments: { ...dates, ...invalid } });
+        assert.deepEqual(upstream.calls, []);
+        assert.equal(result.isError, true);
+        assert.match(result.content[0].text, /Invalid value/);
+        assert.equal(JSON.stringify(result).includes(contact), false);
+      }
+    }
+    const args = { ...dates, dogs: 2, sizes: ["", "giant"], bite: ["", "yes"], heat: ["unknown", ""] };
+    await client.callTool({ name: "get_price_quote", arguments: args });
+    assert.deepEqual(upstream.calls, [{ name: "get_price_quote", arguments: args }]);
+  } finally {
+    await client.close();
+    await server.close();
+  }
+});

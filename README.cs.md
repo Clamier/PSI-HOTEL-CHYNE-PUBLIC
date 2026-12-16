@@ -135,7 +135,7 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 - Vyžádejte si telefonní číslo a e-mailovou adresu dané osoby. Oba údaje jsou povinné. Nikdy si je nevymýšlejte.
 - Údaje o psovi, včetně povahy, kousání, hárání a očkování, přebírejte přímo od dané osoby. `send_inquiry` nemá pole pro očkování, uveďte ho v `message`. Pole vyplňujte jen podle údajů, které vám sdělila.
 - Zeptejte se, zda chce daná osoba dostávat novinky hotelu e-mailem. Pokud je odmítne, nastavte `newsletterOptOut` na `true`.
-- Poptávku odešlete jednou. Pokud ji server odmítne, řiďte se jeho pokyny k opravě polí nebo k tomu, jak dlouho počkat před dalším pokusem.
+- Poptávku odešlete jednou. Pokud server odmítne údaje, ukažte opravený souhrn a znovu požádejte o souhlas. Při dosažení limitu skončete. Pokud výsledek není jasný, předejte člověku kontakt na hotel a poptávku automaticky neopakujte.
 - Cenová rozpětí uvádějte jako orientační. Konečnou cenu potvrdí hotel.
 - Ověřením dostupnosti, výpočtem ceny ani odesláním poptávky nevzniká rezervace. Poptávka je nezávazná a hotel na ni odpoví telefonicky nebo e-mailem.
 

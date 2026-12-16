@@ -23,10 +23,30 @@ import {
 
 const HOTEL_URL = "https://psihotelchyne.cz/mcp";
 // An assistant may add personal data the tool never asked for; it must not leave the computer.
+function isDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+const oneOf = (...choices) => (value) => choices.includes(value);
+const answers = (...choices) => (values) => Array.isArray(values) && values.every(oneOf("", ...choices));
+
+// Validate the documented wire format locally. The hotel decides availability
+// and service-specific rules, including whether the requested dates are allowed.
+const availability = {
+  service: oneOf("stay", "daycare", "meeting"),
+  variant: oneOf("classic", "premium", "suite", "vip"),
+  from: isDate,
+  to: isDate,
+  dogs: Number.isSafeInteger,
+  sizes: answers("small", "medium", "large", "giant"),
+  bite: answers("no", "yes"),
+};
 const READ_ONLY_TOOLS = new Map([
-  ["get_hotel_info", []],
-  ["check_availability", ["service", "variant", "from", "to", "dogs", "sizes", "bite"]],
-  ["get_price_quote", ["service", "variant", "from", "to", "dogs", "sizes", "bite", "heat"]],
+  ["get_hotel_info", {}],
+  ["check_availability", availability],
+  ["get_price_quote", { ...availability, heat: answers("now", "soon", "no", "male", "unknown") }],
 ]);
 const INQUIRY_TOOL = "send_inquiry";
 
@@ -54,7 +74,7 @@ function unknownParameter(allowed) {
 // so the test can pass a fake instead of a live connection.
 export function createExampleServer(upstream) {
   const server = new Server(
-    { name: "psi-hotel-chyne-example", version: "1.2.0" },
+    { name: "psi-hotel-chyne-example", version: "1.2.1" },
     {
       capabilities: { tools: {} },
       instructions:
@@ -90,9 +110,15 @@ export function createExampleServer(upstream) {
       throw new McpError(ErrorCode.InvalidParams, "Unknown tool");
     }
 
-    const allowed = READ_ONLY_TOOLS.get(name);
+    const validators = READ_ONLY_TOOLS.get(name);
+    const allowed = Object.keys(validators);
     if (Object.keys(args).some((key) => !allowed.includes(key))) {
       return refusal(text(unknownParameter(allowed)).content);
+    }
+    for (const [key, value] of Object.entries(args)) {
+      if (!validators[key](value)) {
+        return refusal(text(`Invalid value for ${key}. Nothing was sent to the hotel.`).content);
+      }
     }
 
     try {
@@ -122,7 +148,7 @@ function markSimulation(tool) {
 }
 
 async function startStdioServer() {
-  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.2.0" });
+  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.2.1" });
   try {
     await client.connect(new StreamableHTTPClientTransport(new URL(HOTEL_URL)));
   } catch {

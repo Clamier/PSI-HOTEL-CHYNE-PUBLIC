@@ -136,7 +136,7 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 - Ask for the person's phone number and e-mail address. Both are required. Never invent them.
 - Use only facts the person gives you about the dog, including temperament, biting, heat and vaccination. `send_inquiry` has no field for vaccination; put it in `message`. Fill a field only with what the person told you.
 - Ask whether the person wants the hotel's news e-mails. Set `newsletterOptOut` to `true` if they decline.
-- Send the inquiry once. If the server refuses it, follow its instructions on which fields to fix or how long to wait before trying again.
+- Send the inquiry once. After a validation refusal, show the corrected summary and get fresh approval. At a rate limit, stop. If the outcome is unclear, give the person the hotel contact and do not resend automatically.
 - Present price ranges as estimates. The hotel confirms the final price.
 - Availability checks, quotes and inquiries reserve nothing. The inquiry is non-binding, and the hotel answers by phone or e-mail.
 

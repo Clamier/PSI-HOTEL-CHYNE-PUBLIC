@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). The version belongs to the example server and the documentation in this repository, not to the hotel's live server. Changes of the live server are in [docs/server-changelog.md](docs/server-changelog.md).
 
+## 1.2.1 (2026-12-16)
+
+- The example server now rejects malformed dates, types and unrecognised values before forwarding read requests. This keeps accidental contact details in those fields local.
+- Corrected the deposit and extra walk descriptions and clarified how agents should handle failed inquiries.
+
 ## 1.2.0 (2026-12-16)
 
 - Added a start page in English and Czech to the `docs` folder.
