@@ -36,6 +36,61 @@ This tool accepts an empty object.
 | `padsPerDayMax` | number | Most pads a bitch in heat needs per day. |
 | `links` | object | |
 
+### Fields in each `services[]` item
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `key` | string (`stay`, `daycare`, `meeting`) | |
+| `free` | boolean | |
+| `hasRoomTiers` | boolean | True when the stay is booked in a room tier; the prices are in rooms. |
+| `multiDay` | boolean | |
+| `bookedByTheHour` | boolean | |
+| `priceCzkPerDog` | number or null | Price per dog of a service without room tiers; null for a stay and for a free service. |
+| `soldInSeason` | boolean | False when the form refuses this service in the season; for a stay see rooms[].soldInSeason. |
+
+### Fields in each `rooms[]` item
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `key` | string (`classic`, `premium`, `suite`, `vip`) | |
+| `name` | string | |
+| `priceCzkPer24h` | number | |
+| `dogsCovered` | number | How many dogs of one household the price covers. |
+| `walksPerDay` | number | |
+| `dailyPhoto` | boolean | |
+| `allInclusive` | boolean | True when the price covers every surcharge. |
+| `wholeHouse` | boolean | True when the booking takes the whole house for its days. |
+| `soldInSeason` | boolean | |
+
+### Fields in each `dogSizes[]` item
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `key` | string (`small`, `medium`, `large`, `giant`) | |
+| `fromKg` | number | The size starts above this weight. |
+| `toKg` | number or null | The size ends at this weight, inclusive; null means no upper bound. |
+| `surchargeCzkPerDogPerDay` | number | Size surcharge per dog and day in CZK. |
+| `heatPantiesCzkPerStay` | number | Panties for a bitch in heat of this size, charged once per stay, in CZK. |
+
+### Fields in `season`
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `fromMonthDay` | string | |
+| `toMonthDay` | string | |
+| `surchargeCzkPerDogPerDay` | number | |
+
+### Fields in `links`
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `inquiryForm` | string | |
+| `priceList` | string | |
+| `terms` | string | |
+| `privacy` | string | |
+| `openapi` | string | |
+| `llmsTxt` | string | |
+
 ## `check_availability`
 
 **Check availability**
@@ -65,6 +120,14 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | `takenHours` | array of strings | Taken meeting start hours, HH:MM. |
 | `notOffered` | array of objects | Rooms, or the whole service, that the hotel does not sell for these dates, this number of dogs or a dog aggressive to other dogs, each with the reason; term names the term of a terms question. |
 | `inquiry` | string | Link to the prefilled inquiry form, when available. |
+
+### Fields in each `notOffered[]` item
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Refused room key, or null when the whole service is unavailable. |
+| `reason` | string (`season_variant`, `variant_dogs`, `season_service`, `vip_only`) | Code explaining why the offer is unavailable. |
+| `term` | integer | Position of the refused term in the terms list, 1 = the first; only for a terms question. |
 
 ## `get_price_quote`
 
@@ -122,6 +185,40 @@ Annotations are `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHi
 | `heatCzkMax` | number | Heat surcharge included in czkMax. Heat means a female dog in season (oestrus, Czech: hárání), never the weather. Panties and pads are not part of it; they are in heatSuppliesCzkMax. |
 | `heatSuppliesCzkMax` | number | Panties and pads for a female dog in season, included in czkMax and not part of heatCzkMax. |
 | `allInclusive` | boolean | Whether the selected room is all-inclusive. |
+
+### Fields in each `notOffered[]` item
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `variant` | string (`classic`, `premium`, `suite`, `vip`) or null | Refused room key, or null when the whole service is unavailable. |
+| `reason` | string (`season_variant`, `variant_dogs`, `season_service`, `vip_only`) | Code explaining why the offer is unavailable. |
+| `term` | integer | Position of the refused term in the terms list, 1 = the first; only for a terms question. |
+| `why` | string | The reason in words; reason is its code. |
+
+### Fields in each `missing[]` item
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `dog` | number | Dog's position, starting at 1. |
+| `field` | string (`size`, `heat`) | Unanswered field. |
+| `ask` | string | The question to put to the person to get this answer. |
+
+### Fields in `deposit`
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `percent` | number | Deposit percentage. |
+| `dueDays` | number | Days to pay after the deposit request. |
+| `rule` | string | Deposit and cancellation rules. |
+
+### Fields in `availability`
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `fullDays` | array of strings | Dates that are full or closed, YYYY-MM-DD. |
+| `occupancy` | string (`low`, `medium`, `high`) or null | Approximate occupancy level, or null when unavailable. |
+| `takenHours` | array of strings | Taken meeting start hours, HH:MM. |
+| `notOffered` | array of objects | Rooms, or the whole service, that the hotel does not sell for these dates, this number of dogs or a dog aggressive to other dogs, each with the reason; term names the term of a terms question. |
 
 ## `send_inquiry`
 

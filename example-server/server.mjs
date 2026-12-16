@@ -43,7 +43,7 @@ const refusal = (content) => ({ content, isError: true });
 // so the test can pass a fake instead of a live connection.
 export function createExampleServer(upstream) {
   const server = new Server(
-    { name: "psi-hotel-chyne-example", version: "1.0.2" },
+    { name: "psi-hotel-chyne-example", version: "1.0.3" },
     {
       capabilities: { tools: {} },
       instructions:
@@ -106,7 +106,7 @@ function markSimulation(tool) {
 }
 
 async function startStdioServer() {
-  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.0.2" });
+  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.0.3" });
   try {
     await client.connect(new StreamableHTTPClientTransport(new URL(HOTEL_URL)));
   } catch {
