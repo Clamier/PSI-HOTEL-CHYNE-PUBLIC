@@ -2,7 +2,7 @@
 
 [![Better Stack Badge](https://incidents.betterstack.com/status-badges/v1/monitor/37bc9.svg)](https://incidents.betterstack.com/?utm_source=status_badge)
 
-[![Classic, Premium, Suite and VIP rooms, prices per 24 hours, weight surcharges and billing rules (in Czech)](assets/rooms.webp)](https://psihotelchyne.cz/en/cenik)
+[![Classic, Premium, Suite and VIP rooms, prices per 24 hours, weight surcharges and billing rules](assets/rooms.en.webp)](https://psihotelchyne.cz/en/cenik)
 
 # Psí hotel Chýně MCP server
 
