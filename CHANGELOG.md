@@ -2,6 +2,13 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). The version belongs to the example server and the documentation in this repository, not to the hotel's live server. Changes of the live server are in [docs/server-changelog.md](docs/server-changelog.md).
 
+## 1.0.5 (2026-12-16)
+
+- Changes are proposed through issues because pull requests are switched off in this repository. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- The Dependabot configuration was removed.
+
+No known vulnerability was fixed in this version.
+
 ## 1.0.4 (2026-12-16)
 
 - Example server: a call of a read-only tool with a parameter the tool does not know is refused before anything is sent to the hotel. Until now the extra parameter was passed on, so personal data an assistant added by mistake could leave the computer.
