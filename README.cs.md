@@ -30,7 +30,7 @@ Poptávka obsahuje osobní údaje. Jak s nimi hotel nakládá, najdete v [zásad
 
 ## Jak vypadají odpovědi
 
-Ukázky odpovědí z 15. prosince 2026. Server vrací vždy aktuální údaje.
+Ukázky odpovědí z 16. prosince 2026. Server vrací vždy aktuální údaje.
 
 **`get_hotel_info`**, pokoje:
 
@@ -49,7 +49,7 @@ Procházka navíc nad počet v tabulce stojí 200 Kč za psa, a to u všech poko
 
 **`get_price_quote`**, jeden pes, 14. až 16. února 2027:
 
-> Indicative price for 1 dog(s), 2027-02-14 to 2027-02-16: Classic 1 100 to 2 310 Kč; Premium 1 300 to 2 510 Kč; VIP 4 400 Kč. [...] The price is indicative and nothing is reserved.
+> Indicative price for 1 dog(s), 2027-02-14 to 2027-02-16: Classic 1 100 to 2 510 Kč; Premium 1 300 to 2 710 Kč; VIP 4 400 Kč. [...] The price is indicative and nothing is reserved.
 
 Cena je rozpětí, protože dotaz neuvedl velikost psa ani údaj o hárání.
 

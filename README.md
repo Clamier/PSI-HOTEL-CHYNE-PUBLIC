@@ -31,7 +31,7 @@ An inquiry contains personal data, and how the hotel handles it is described in 
 
 ## What the answers look like
 
-These are sample answers of 15 December 2026. The server always returns the current values.
+These are sample answers of 16 December 2026. The server always returns the current values.
 
 **`get_hotel_info`**, rooms:
 
@@ -50,7 +50,7 @@ An extra walk above the number included in the room costs 200 CZK per dog in eve
 
 **`get_price_quote`**, one dog, 14 to 16 February 2027:
 
-> Indicative price for 1 dog(s), 2027-02-14 to 2027-02-16: Classic 1 100 to 2 310 Kč; Premium 1 300 to 2 510 Kč; VIP 4 400 Kč. [...] The price is indicative and nothing is reserved.
+> Indicative price for 1 dog(s), 2027-02-14 to 2027-02-16: Classic 1 100 to 2 510 Kč; Premium 1 300 to 2 710 Kč; VIP 4 400 Kč. [...] The price is indicative and nothing is reserved.
 
 The price is a range because the size of the dog and its heat answer were not given.
 

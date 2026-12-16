@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). The version belongs to the example server and the documentation in this repository, not to the hotel's live server. Changes of the live server are in [docs/server-changelog.md](docs/server-changelog.md).
 
+## 1.1.1 (2026-12-16)
+
+- README: the sample price answer shows the price list in force since 16 December 2026.
+
+No known vulnerability was fixed in this version.
+
 ## 1.1.0 (2026-12-16)
 
 - Added a guide for AI agents in English and Czech, covering room selection, prices, availability and inquiries.
