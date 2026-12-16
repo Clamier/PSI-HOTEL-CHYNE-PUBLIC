@@ -2,6 +2,13 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). The version belongs to the example server and the documentation in this repository, not to the hotel's live server. Changes of the live server are in [docs/server-changelog.md](docs/server-changelog.md).
 
+## 1.1.0 (2026-12-16)
+
+- Added a guide for AI agents in English and Czech, covering room selection, prices, availability and inquiries.
+- Linked the guides from both READMEs and excluded the Czech guide from the Context7 index.
+
+No known vulnerability was fixed in this version.
+
 ## 1.0.5 (2026-12-16)
 
 - Changes are proposed through issues because pull requests are switched off in this repository. See [CONTRIBUTING.md](CONTRIBUTING.md).

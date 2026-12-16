@@ -4,6 +4,13 @@ Changes of the hotel's live MCP server at `https://psihotelchyne.cz/mcp` that an
 
 The live server shares its version number with the hotel's website, so numbers missing here are releases without a notable change of the MCP server. The running version is in `serverInfo.version` of the `initialize` answer. Prices and availability change without a new version. Dates are in Czech time.
 
+## 2.11.0 (2026-12-16)
+
+- `get_price_quote`: the deposit follows the hotel's new rule, stated in `deposit.rule`. `deposit.dueDays` is the number of days that would really be left to pay, so it can be shorter for a near arrival. The descriptions of `deposit` and `depositCzk` in `tools/list` still describe the previous rule; follow `deposit.rule`.
+- `get_price_quote`: when a `heat` answer is `no`, the text can add that a heat which ended shortly before the stay is not counted in the price.
+- `get_hotel_info`: the text names the surcharge for a puppy and the days after a heat that are still charged.
+- The tools have no field for a puppy or for a heat that has ended. Put such facts into `message` of `send_inquiry`.
+
 ## 2.9.0 (2026-12-15)
 
 - A refused tool call returns only the text and `isError: true`, without `structuredContent`. Clients that check `structuredContent` against the output schema no longer report error `-32602` instead of the reason.

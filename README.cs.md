@@ -139,8 +139,11 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 - Cenová rozpětí uvádějte jako orientační. Konečnou cenu potvrdí hotel.
 - Ověřením dostupnosti, výpočtem ceny ani odesláním poptávky nevzniká rezervace. Poptávka je nezávazná a hotel na ni odpoví telefonicky nebo e-mailem.
 
+Postup rozhovoru najdete v [průvodci pro agenty AI](docs/agent-guide.cs.md).
+
 ## Podrobnosti
 
+- [Průvodce pro agenty AI](docs/agent-guide.cs.md)
 - [Parametry nástrojů a jejich odpovědi](docs/tools.md)
 - [Změny živého serveru podle verzí (anglicky)](docs/server-changelog.md)
 - [OpenAPI dokument stejných služeb jako REST API](https://psihotelchyne.cz/api/ai/openapi.json)

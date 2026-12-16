@@ -140,8 +140,11 @@ curl --request POST 'https://psihotelchyne.cz/mcp' \
 - Present price ranges as estimates. The hotel confirms the final price.
 - Availability checks, quotes and inquiries reserve nothing. The inquiry is non-binding, and the hotel answers by phone or e-mail.
 
+For a step-by-step conversation, see the [guide for AI agents](docs/agent-guide.md).
+
 ## Reference
 
+- [Guide for AI agents](docs/agent-guide.md)
 - [Tool parameters and responses](docs/tools.md)
 - [Changes of the live server by version](docs/server-changelog.md)
 - [OpenAPI document of the same services as a REST API](https://psihotelchyne.cz/api/ai/openapi.json)
