@@ -32,6 +32,6 @@ Pravidla platí pro všechny včetně správců. Vztahují se na issues, pull re
 
 ### Oznámení a řešení incidentů
 
-Přes kontakt na [webu hotelu](https://psihotelchyne.cz) požádejte o soukromý způsob komunikace. Uveďte odkaz na diskusi, co se stalo a kdy. Pokud komentář odhaluje osobní údaje, pošlete odkaz a údaje znovu nekopírujte. Bezpečnostní zranitelnosti hlaste podle [SECURITY.md](SECURITY.md).
+Přes kontakt na [webu hotelu](https://psihotelchyne.cz) požádejte o soukromý způsob komunikace. Uveďte odkaz na diskusi, co se stalo a kdy. Pokud komentář odhaluje osobní údaje, pošlete odkaz a údaje znovu nekopírujte. Bezpečnostní zranitelnosti hlaste podle [SECURITY.md](SECURITY.md#česky).
 
 Správce posoudí okolnosti a s oznámením zachází diskrétně. Podle závažnosti a opakování může požádat o úpravu příspěvku, skrýt nebo odstranit obsah, uzavřít diskusi nebo omezit účast. O přehodnocení můžete požádat stejnou soukromou cestou. Uveďte, které okolnosti podle vás správce přehlédl.

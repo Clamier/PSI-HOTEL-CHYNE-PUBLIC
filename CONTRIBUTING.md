@@ -40,7 +40,7 @@ Pište česky nebo anglicky. Řiďte se prosím [kodexem chování](CODE_OF_COND
 
 - **Každý** může [projít existující hlášení](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues) nebo [založit issue](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues/new/choose). V jednom hlášení řešte jeden problém. U opravy dokumentace přidejte odkaz na odstavec a navrhněte nové znění. U kódu můžete přiložit patch a výsledky testů.
 - **Pull request mohou otevřít jen spolupracovníci repozitáře.** Vyplňte [šablonu](.github/PULL_REQUEST_TEMPLATE.md), odkažte na případné související issue a popište, co se pro uživatele změní.
-- U [přístupnosti](ACCESSIBILITY.md#česky) stačí popsat překážku. Podezření na zranitelnost oznamte soukromě podle [SECURITY.md](SECURITY.md).
+- U [přístupnosti](ACCESSIBILITY.md#česky) stačí popsat překážku. Podezření na zranitelnost oznamte soukromě podle [SECURITY.md](SECURITY.md#česky).
 
 Issues i pull requesty jsou veřejné. Z ukázek, výpisů a snímků obrazovky odstraňte kontaktní údaje, přístupové klíče a údaje ze skutečných poptávek. Poptávky pobytu posílejte [přímo hotelu](https://psihotelchyne.cz).
 

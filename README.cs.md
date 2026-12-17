@@ -156,7 +156,7 @@ Postup rozhovoru najdete v [průvodci pro agenty AI](docs/agent-guide.cs.md).
 ## Zpětná vazba a příspěvky
 
 - [Nahlásit chybu, navrhnout změnu nebo položit dotaz](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues/new/choose). Hlášení jsou veřejná. Údaje z poptávek vynechte.
-- [Nahlásit překážku v přístupnosti](ACCESSIBILITY.md#česky) nebo [soukromě oznámit zranitelnost](SECURITY.md).
+- [Nahlásit překážku v přístupnosti](ACCESSIBILITY.md#česky) nebo [soukromě oznámit zranitelnost](SECURITY.md#česky).
 - [Jak přispět](CONTRIBUTING.md#česky) popisuje, jak poslat opravu přes issue a kdo může otevřít pull request.
 - [Kodex chování](CODE_OF_CONDUCT.md#česky) a [přehled změn](CHANGELOG.md).
 
