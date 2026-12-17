@@ -157,6 +157,8 @@ For a step-by-step conversation, see the [guide for AI agents](docs/agent-guide.
 
 ## Feedback and contributions
 
+[Code of conduct](CODE_OF_CONDUCT.md) · [Accessibility](ACCESSIBILITY.md)
+
 Report a bug or send an idea through [issues](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues). How to send a change is in [CONTRIBUTING.md](CONTRIBUTING.md), how to report a security problem in [SECURITY.md](SECURITY.md) and what changed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence

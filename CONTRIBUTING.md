@@ -1,6 +1,6 @@
 # Contributing
 
-Questions, bug reports and ideas are welcome, in English or Czech.
+Questions, bug reports and ideas are welcome, in English or Czech. Please follow the [code of conduct](CODE_OF_CONDUCT.md). For accessibility feedback, see [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 - **Bug or idea:** open an [issue](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues). Say what you did, what you expected and what happened. Leave out personal data.
 - **Security problem:** do not open an issue, follow [SECURITY.md](SECURITY.md).
