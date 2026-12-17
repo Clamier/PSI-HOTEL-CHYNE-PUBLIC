@@ -1,28 +1,43 @@
-# Run the example server tests on pushes to main, pull requests and workflow calls.
+# Run the example server tests on pushes to main, pull requests manual runs and workflow calls.
 name: Tests
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
   workflow_call:
 
 permissions:
   contents: read
 
 jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check documentation and community templates
+        run: python3 .github/scripts/check_docs.py
+      - name: Verify release metadata without publishing
+        run: python3 .github/scripts/release_notes.py
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
+      fail-fast: false
       matrix:
-        node-version: [20, 24]
+        node-version: [20, 22, 24]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
+          package-manager-cache: false
           node-version: ${{ matrix.node-version }}
       - run: npm ci --ignore-scripts
         working-directory: example-server

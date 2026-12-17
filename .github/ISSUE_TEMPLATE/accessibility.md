@@ -1,15 +1,25 @@
 ---
-name: Accessibility issue / Problém s přístupností
-about: Report an accessibility barrier / Nahlaste překážku v přístupnosti
+name: "Accessibility / Přístupnost"
+about: "Report a barrier in the docs, MCP output or website / Překážka v dokumentaci, výstupu MCP nebo na webu"
 title: "[Accessibility] "
 ---
 
-<!-- English or Czech is welcome. Issues are public: do not include personal or sensitive information. -->
+Issues are public. Use fictional data and remove secrets. [Report vulnerabilities privately](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/blob/main/SECURITY.md).
 
-## Page or document / Stránka nebo dokument
+Hlášení jsou veřejná. Použijte smyšlené údaje a odstraňte přístupové klíče. [Zranitelnosti hlaste soukromě](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/blob/main/SECURITY.md).
 
-## What were you trying to do? / Co jste chtěli udělat?
+You can also email info@psihotelchyne.cz. No diagnosis or screenshot is needed.
 
-## What barrier did you encounter? / Na jakou překážku jste narazili?
+Můžete také napsat na info@psihotelchyne.cz. Diagnózu ani snímek obrazovky nepotřebujeme.
 
-## Browser and assistive technology, if relevant / Prohlížeč a asistivní technologie, pokud jsou důležité
+## Page, document or tool / Stránka, dokument nebo nástroj
+
+## Task and barrier / Co jste chtěli udělat a co vám v tom bránilo
+
+<!-- Example: I cannot reach the next month using Tab.
+Příklad: Klávesou Tab se nedostanu na další měsíc. -->
+
+## Optional details / Nepovinné podrobnosti
+
+<!-- What would help? Mention zoom, keyboard, browser or screen reader if useful.
+Co by vám pomohlo? Případně uveďte zvětšení, ovládání klávesnicí, prohlížeč nebo čtečku. -->

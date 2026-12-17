@@ -2,4 +2,7 @@ blank_issues_enabled: true
 contact_links:
   - name: Security vulnerability / Bezpečnostní zranitelnost
     url: https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/security/advisories/new
-    about: Report vulnerabilities privately. / Zranitelnosti hlaste soukromě.
+    about: Report privately / Nahlásit soukromě
+  - name: Hotel inquiries / Poptávky pobytu
+    url: https://psihotelchyne.cz
+    about: Contact the hotel directly / Kontaktujte přímo hotel

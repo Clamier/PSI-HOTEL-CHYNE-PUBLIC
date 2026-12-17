@@ -1,20 +1,26 @@
-## Summary / Shrnutí
+<!-- Write in English or Czech. Delete sections that do not apply.
+Pište anglicky nebo česky. Části, které se změny netýkají, odstraňte. -->
 
-<!-- What does this change and why? / Co tato změna řeší a proč? -->
+[Contributing / Jak přispět](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/blob/main/CONTRIBUTING.md) · [Code of conduct / Kodex chování](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/blob/main/CODE_OF_CONDUCT.md) · [Private security reports / Soukromá hlášení zranitelností](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/blob/main/SECURITY.md)
 
-## Related issue / Související issue
+## Problem and related issue / Problém a související issue
 
-<!-- Link an issue if applicable. / Případně vložte odkaz na issue. -->
+<!-- Why is this needed? Link any related issue. Proč je změna potřeba? Přidejte případný odkaz na issue. -->
+
+## Changes and impact / Změny a dopad
+
+<!-- Give a before and after example. Mention any changes to MCP inputs or outputs.
+Ukažte příklad před úpravou a po ní. Uveďte případné změny vstupů nebo výstupů MCP. -->
 
 ## Verification / Ověření
 
-<!-- Describe tests or checks and their results. If you did not run them, explain why. / Popište provedené testy nebo kontroly a jejich výsledky. Pokud jste je neprovedli, uveďte proč. -->
+<!-- List checks and results. Explain any skipped tests. For docs, check links and examples.
+Uveďte kontroly a výsledky. Vysvětlete vynechané testy. U dokumentace ověřte odkazy a příklady. -->
 
 ## Checklist / Kontrolní seznam
 
-- [ ] I have read [CONTRIBUTING.md](../CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md). / Přečetl(a) jsem si pravidla pro přispívání a kodex chování.
-- [ ] I have not included personal data, secrets or real inquiry details. / Nevložil(a) jsem osobní údaje, tajné klíče ani údaje ze skutečných poptávek.
-- [ ] I have not called `send_inquiry` on the live server for testing. / Při testování jsem nevolal(a) `send_inquiry` na živém serveru.
-- [ ] If this changes behavior, I have included an automated test. / Pokud změna mění chování, přidal(a) jsem automatický test.
-
-<!-- Report security vulnerabilities privately according to SECURITY.md, not in a public pull request. / Bezpečnostní zranitelnosti hlaste soukromě podle SECURITY.md, nikoli ve veřejném pull requestu. -->
+- [ ] Examples and logs contain no secrets or real inquiry data. / Ukázky ani výpisy neobsahují klíče ani údaje z reálných poptávek.
+- [ ] I did not test `send_inquiry` on the live server. / Na živém serveru jsem netestoval(a) `send_inquiry`.
+- [ ] The example still simulates inquiries. / Ukázka odeslání poptávky stále jen simuluje.
+- [ ] Automated tests cover changed behaviour. / Změněné chování pokrývají automatické testy.
+- [ ] Affected translations and text alternatives are up to date. / Dotčené překlady a textové alternativy jsou aktuální.

@@ -1,13 +1,25 @@
 ---
-name: Feature or documentation idea / Návrh funkce nebo dokumentace
-about: Suggest an improvement / Navrhněte zlepšení
+name: "Propose a change / Návrh změny"
+about: "Suggest a feature, correction or patch / Nová funkce, úprava textu nebo patch"
 title: "[Idea] "
 ---
 
-<!-- English or Czech is welcome. Issues are public: do not include personal data or secrets. -->
+Issues are public. Use fictional data and remove secrets. [Report vulnerabilities privately](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/blob/main/SECURITY.md).
 
-## What would you like to improve? / Co chcete zlepšit?
+Hlášení jsou veřejná. Použijte smyšlené údaje a odstraňte přístupové klíče. [Zranitelnosti hlaste soukromě](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/blob/main/SECURITY.md).
 
-## Why would it help? / Proč by to pomohlo?
+## Problem and impact / Problém a jeho dopad
 
-## Additional context / Další souvislosti
+<!-- Who is affected and what are they trying to do? Koho se problém týká a čeho chce dosáhnout? -->
+
+## Suggested change / Navrhovaná změna
+
+<!-- Name the tool or link to the section. Uveďte nástroj nebo odkaz na část dokumentace. -->
+
+## Example of success / Jak poznáme, že změna pomohla
+
+<!-- A sample result or revised sentence is enough. Stačí příklad výsledku nebo nové znění věty. -->
+
+## Optional patch and tests / Nepovinný patch a testy
+
+[Contribution guide](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/blob/main/CONTRIBUTING.md) · [Pravidla přispívání](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/blob/main/CONTRIBUTING.md#česky)
