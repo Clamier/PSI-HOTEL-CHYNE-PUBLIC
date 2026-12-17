@@ -160,3 +160,6 @@ Chybu nebo nápad pošlete přes [issues](https://github.com/Psi-Hotel-Chyne/PSI
 ## Licence
 
 Copyright © 2026 Psí hotel Chýně. Pod licencí GNU Affero General Public License, pouze verze 3, viz [LICENSE](LICENSE): kdo sdílí kopii, i upravenou, dá jejím příjemcům zdrojový kód pod stejnou licencí. Kdo dá upravenou verzi druhým k používání přes síť, nabídne zdrojový kód těmto uživatelům. Na název, logo a fotky hotelu se licence nevztahuje. Dodatečné podmínky, podmínky používání živého serveru a omezení odpovědnosti jsou v [NOTICE.md](NOTICE.md).
+
+Vyrobeno: Clamier.
+Pomocí nástrojů: Claude, Codex and Google a mého mozku.
