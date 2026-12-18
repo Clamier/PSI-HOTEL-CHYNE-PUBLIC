@@ -1,7 +1,7 @@
 <!-- Write in English or Czech. Delete sections that do not apply.
 Pište anglicky nebo česky. Části, které se změny netýkají, odstraňte. -->
 
-[Contributing / Jak přispět](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/blob/main/CONTRIBUTING.md) · [Code of conduct / Kodex chování](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/blob/main/CODE_OF_CONDUCT.md) · [Private security reports / Soukromá hlášení zranitelností](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/blob/main/SECURITY.md)
+[Contributing / Jak přispět](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/CONTRIBUTING.md) · [Code of conduct / Kodex chování](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/CODE_OF_CONDUCT.md) · [Private security reports / Soukromá hlášení zranitelností](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/blob/main/SECURITY.md)
 
 ## Problem and related issue / Problém a související issue
 

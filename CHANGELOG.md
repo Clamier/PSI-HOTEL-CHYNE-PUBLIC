@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). The version belongs to the example server and the documentation in this repository, not to the hotel's live server. Changes of the live server are in [docs/server-changelog.md](docs/server-changelog.md).
 
+## 1.2.2 (2026-12-18)
+
+- The repository is now called `PSI-HOTEL-CHYNE-MCP`; every link points to the new name. GitHub redirects the old address.
+
 ## 1.2.1 (2026-12-16)
 
 - The example server now rejects malformed dates, types and unrecognised values before forwarding read requests. This keeps accidental contact details in those fields local.
@@ -10,7 +14,7 @@ Versions follow [Semantic Versioning](https://semver.org/). The version belongs 
 ## 1.2.0 (2026-12-16)
 
 - Added a start page in English and Czech to the `docs` folder.
-- Published the documentation in the [GitHub wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/wiki) too, generated from the files of this repository, and linked it from both READMEs.
+- Published the documentation in the [GitHub wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/wiki) too, generated from the files of this repository, and linked it from both READMEs.
 - Fixed the sample offer in both guides for AI agents: GitHub hid placeholders written in angle brackets.
 - Corrected the description of `get_price_quote` in both READMEs: it also gives a price for a service without rooms.
 

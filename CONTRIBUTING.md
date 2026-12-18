@@ -8,7 +8,7 @@ You can write in English or Czech. Please follow the [code of conduct](CODE_OF_C
 
 ### Where to send a change
 
-- **Anyone** can [search existing issues](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues) or [open an issue](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues/new/choose). Describe one problem per issue. For a documentation fix, link to the section and suggest replacement text. For code, you can include a patch and the test results.
+- **Anyone** can [search existing issues](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues) or [open an issue](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues/new/choose). Describe one problem per issue. For a documentation fix, link to the section and suggest replacement text. For code, you can include a patch and the test results.
 - **Only repository collaborators** can open pull requests. Use the [pull request template](.github/PULL_REQUEST_TEMPLATE.md), link any related issue and describe what changes for the user.
 - For [accessibility feedback](ACCESSIBILITY.md), a description of the barrier is enough. For a suspected vulnerability, follow [SECURITY.md](SECURITY.md) privately.
 
@@ -38,7 +38,7 @@ Pište česky nebo anglicky. Řiďte se prosím [kodexem chování](CODE_OF_COND
 
 ### Kam poslat změnu
 
-- **Každý** může [projít existující hlášení](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues) nebo [založit issue](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues/new/choose). V jednom hlášení řešte jeden problém. U opravy dokumentace přidejte odkaz na odstavec a navrhněte nové znění. U kódu můžete přiložit patch a výsledky testů.
+- **Každý** může [projít existující hlášení](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues) nebo [založit issue](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues/new/choose). V jednom hlášení řešte jeden problém. U opravy dokumentace přidejte odkaz na odstavec a navrhněte nové znění. U kódu můžete přiložit patch a výsledky testů.
 - **Pull request mohou otevřít jen spolupracovníci repozitáře.** Vyplňte [šablonu](.github/PULL_REQUEST_TEMPLATE.md), odkažte na případné související issue a popište, co se pro uživatele změní.
 - U [přístupnosti](ACCESSIBILITY.md#česky) stačí popsat překážku. Podezření na zranitelnost oznamte soukromě podle [SECURITY.md](SECURITY.md#česky).
 

@@ -12,7 +12,7 @@ The [English README](README.md#what-the-answers-look-like) includes a text table
 
 ### Report a barrier
 
-[Open an accessibility issue](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues/new?template=accessibility.md) or email [info@psihotelchyne.cz](mailto:info@psihotelchyne.cz) if GitHub is difficult to use or you prefer privacy. You can also ask for information in another format. Mention the page or section, what you tried to do and where you got stuck.
+[Open an accessibility issue](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues/new?template=accessibility.md) or email [info@psihotelchyne.cz](mailto:info@psihotelchyne.cz) if GitHub is difficult to use or you prefer privacy. You can also ask for information in another format. Mention the page or section, what you tried to do and where you got stuck.
 
 For example, “When I read the room table with a screen reader, I hear a price but cannot tell which room it belongs to.” A screenshot, diagnosis or technical explanation is unnecessary. Browser or assistive technology details are optional.
 
@@ -30,7 +30,7 @@ Tento návod se týká dokumentace, ukázkového MCP serveru a hlášení přek�
 
 ### Jak nahlásit překážku
 
-[Založte hlášení o přístupnosti](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues/new?template=accessibility.md). Pokud se vám GitHub obtížně používá nebo chcete psát soukromě, napište na [info@psihotelchyne.cz](mailto:info@psihotelchyne.cz). Můžete také požádat o informace v jiném formátu. Uveďte stránku nebo část dokumentu, co jste chtěli udělat a kde jste narazili na překážku.
+[Založte hlášení o přístupnosti](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues/new?template=accessibility.md). Pokud se vám GitHub obtížně používá nebo chcete psát soukromě, napište na [info@psihotelchyne.cz](mailto:info@psihotelchyne.cz). Můžete také požádat o informace v jiném formátu. Uveďte stránku nebo část dokumentu, co jste chtěli udělat a kde jste narazili na překážku.
 
 Stačí například „Při čtení tabulky pokojů mi čtečka přečte cenu, ale nepoznám, ke kterému pokoji patří.“ Snímek obrazovky, diagnózu ani technické vysvětlení nepotřebujeme. Prohlížeč nebo používanou pomůcku můžete uvést podle svého uvážení.
 

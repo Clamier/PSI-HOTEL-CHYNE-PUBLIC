@@ -8,7 +8,7 @@
 
 Please report a vulnerability privately, not in an issue:
 
-1. Open the [private report form](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/security/advisories/new) of this repository. The report is private.
+1. Open the [private report form](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/security/advisories/new) of this repository. The report is private.
 2. If you cannot use GitHub, write through the contact on [psihotelchyne.cz](https://psihotelchyne.cz) and ask for a private channel first.
 
 Say what is affected, how to repeat it and what it could cause. We answer within 14 days. English and Czech are fine.
@@ -26,7 +26,7 @@ Please do not publish the problem before it is fixed.
 
 Zranitelnost prosím oznamte soukromě. Nezakládejte veřejné issue.
 
-1. Použijte [formulář pro soukromé hlášení zranitelnosti](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/security/advisories/new) v tomto repozitáři.
+1. Použijte [formulář pro soukromé hlášení zranitelnosti](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/security/advisories/new) v tomto repozitáři.
 2. Pokud nemůžete použít GitHub, napište nám přes kontakt na [psihotelchyne.cz](https://psihotelchyne.cz). Než pošlete podrobnosti, domluvte si s námi soukromý způsob komunikace.
 
 Uveďte, které části projektu se problém týká, jak se projevil, jak ho lze zopakovat a jaké může mít následky. Psát můžete česky i anglicky. Odpovíme do 14 dnů.

@@ -149,13 +149,13 @@ Postup rozhovoru najdete v [průvodci pro agenty AI](docs/agent-guide.cs.md).
 - [Parametry nástrojů a jejich odpovědi](docs/tools.md)
 - [Změny živého serveru podle verzí (anglicky)](docs/server-changelog.md)
 - [OpenAPI dokument stejných služeb jako REST API](https://psihotelchyne.cz/api/ai/openapi.json)
-- [Tato dokumentace ve wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/wiki)
+- [Tato dokumentace ve wiki](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/wiki)
 - [Záznam v MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/cz.psihotelchyne%2Fdog-hotel/versions/latest) (`cz.psihotelchyne/dog-hotel`)
 - [English version](README.md)
 
 ## Zpětná vazba a příspěvky
 
-- [Nahlásit chybu, navrhnout změnu nebo položit dotaz](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-PUBLIC/issues/new/choose). Hlášení jsou veřejná. Údaje z poptávek vynechte.
+- [Nahlásit chybu, navrhnout změnu nebo položit dotaz](https://github.com/Psi-Hotel-Chyne/PSI-HOTEL-CHYNE-MCP/issues/new/choose). Hlášení jsou veřejná. Údaje z poptávek vynechte.
 - [Nahlásit překážku v přístupnosti](ACCESSIBILITY.md#česky) nebo [soukromě oznámit zranitelnost](SECURITY.md#česky).
 - [Jak přispět](CONTRIBUTING.md#česky) popisuje, jak poslat opravu přes issue a kdo může otevřít pull request.
 - [Kodex chování](CODE_OF_CONDUCT.md#česky) a [přehled změn](CHANGELOG.md).
