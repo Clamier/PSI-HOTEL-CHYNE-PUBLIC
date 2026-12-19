@@ -1,16 +1,17 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Psí hotel Chýně MCP server",
-  "description": "Public MCP server for a dog hotel in Chýně near Prague, Czech Republic. It provides hotel information, checks availability, gives indicative price ranges, and sends non-binding inquiries.",
+  "description": "Public MCP server for a dog hotel in Chýně near Prague, Czech Republic. It provides hotel information, checks availability, gives indicative price ranges, prepares a link to the inquiry form and sends non-binding inquiries.",
   "excludeFiles": ["README.cs.md", "agent-guide.cs.md", "cs.md"],
   "rules": [
     "Use the server only when a person asks you to look into or inquire about hotel services for their dog.",
     "Show the inquiry summary and get a clear yes before calling send_inquiry. Set confirmedByUser to true only then.",
-    "Ask for the person's phone number and e-mail address. Never invent either.",
+    "Before asking for a name, phone number or e-mail address, ask whether the person agrees to share them for this inquiry. Without a clear yes, give them the link from prepare_inquiry_form unchanged so they fill in their own contact details.",
+    "With consent, ask for the phone number and e-mail address. Never invent either.",
     "Fill in facts about the dog only from what the person told you.",
     "Ask whether the person wants the hotel's news e-mails. Set newsletterOptOut to true if they decline.",
     "Send the inquiry once. Get fresh approval after validation corrections. Stop at a rate limit. If the outcome is unclear, provide the hotel contact and do not resend automatically.",
     "Present price ranges as estimates. The hotel confirms the final price.",
-    "Availability checks, quotes and inquiries reserve nothing."
+    "Availability checks, quotes, prepared form links and inquiries reserve nothing."
   ]
 }
