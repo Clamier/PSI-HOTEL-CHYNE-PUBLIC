@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). The version belongs to the example server and the documentation in this repository, not to the hotel's live server. Changes of the live server are in [docs/server-changelog.md](docs/server-changelog.md).
 
+## 1.3.1 (2026-12-19)
+
+- [docs/agent-guide.md](docs/agent-guide.md) and its Czech copy say that the upper end of a quote can include a surcharge for a puppy up to 12 months as well as for an intact male dog.
+
+No known vulnerability was fixed in this version.
+
 ## 1.3.0 (2026-12-19)
 
 - Added the read-only tool `prepare_inquiry_form` to [docs/tools.md](docs/tools.md), to the tool tables of both READMEs and to the example server, which forwards it to the hotel. It returns a link to the inquiry form that carries no contact details of the person.

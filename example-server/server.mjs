@@ -102,7 +102,7 @@ function unknownParameter(key) {
 // so the test can pass a fake instead of a live connection.
 export function createExampleServer(upstream) {
   const server = new Server(
-    { name: "psi-hotel-chyne-example", version: "1.3.0" },
+    { name: "psi-hotel-chyne-example", version: "1.3.1" },
     {
       capabilities: { tools: {} },
       instructions:
@@ -187,7 +187,7 @@ function markSimulation(tool) {
 }
 
 async function startStdioServer() {
-  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.3.0" });
+  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.3.1" });
   try {
     await client.connect(new StreamableHTTPClientTransport(new URL(HOTEL_URL)));
   } catch {
