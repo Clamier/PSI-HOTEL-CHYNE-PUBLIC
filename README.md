@@ -24,6 +24,7 @@ Psí hotel Chýně is a dog hotel in Chýně near Prague, Czech Republic. Its pu
 | `get_hotel_info` | Hotel information | Yes | Returns the hotel's services, its rooms with their prices per 24 hours in CZK, the dog size classes, the season rule and surcharges, contact details and links to the inquiry form, price list and terms. |
 | `check_availability` | Check availability | Yes | Tells which days of a date range are full or closed for a service. |
 | `get_price_quote` | Get an indicative price quote | Yes | Gives an indicative price (a range from czk to czkMax) per offered room, or for a service without rooms, for dates, a number of dogs and, when known, the size, heat answer and aggression-to-dogs answer of each dog, together with the availability of the same dates. |
+| `prepare_inquiry_form` | Prepare an inquiry form | Yes | Builds a link to the hotel form from stay details only. |
 | `send_inquiry` | Send a non-binding inquiry | No | Sends a non-binding inquiry to the hotel for the person you act for. |
 
 Use `get_hotel_info` for current prices.
@@ -31,6 +32,8 @@ Use `get_hotel_info` for current prices.
 **Do not call `send_inquiry` to test. It sends a real inquiry to the hotel.**
 
 An inquiry contains personal data, and how the hotel handles it is described in the [privacy policy](https://psihotelchyne.cz/en/soukromi).
+
+Privacy: the `check_availability`, `get_price_quote` and `prepare_inquiry_form` tools accept only stay parameters (service, room, dates, number of dogs and the answers about each dog; `prepare_inquiry_form` also the dog's name and breed, handover times and a promo code); the server refuses any other parameter. The inquiry form link these tools return contains only this information and leaves the form's contact fields empty. Only the `send_inquiry` tool accepts a name, phone number and e-mail address. The server's instructions require the assistant to obtain the user's consent before requesting them. If the user does not consent, the assistant does not request contact details and provides the form link instead, where the user enters them personally.
 
 ## What the answers look like
 

@@ -2,6 +2,15 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). The version belongs to the example server and the documentation in this repository, not to the hotel's live server. Changes of the live server are in [docs/server-changelog.md](docs/server-changelog.md).
 
+## 1.3.0 (2026-12-19)
+
+- Added the read-only tool `prepare_inquiry_form` to [docs/tools.md](docs/tools.md), to the tool tables of both READMEs and to the example server, which forwards it to the hotel. It returns a link to the inquiry form that carries no contact details of the person.
+- The example server refuses an unknown parameter by its name, also inside `dogs`, and rejects an e-mail address or a phone number in the free text of a form link before anything is forwarded. Its instructions ask for consent before contact details are requested.
+- [AGENTS.md](AGENTS.md) says how an agent uses the hotel tools.
+- Both READMEs say which details the read tools accept and that only `send_inquiry` takes contact details.
+
+No known vulnerability was fixed in this version.
+
 ## 1.2.2 (2026-12-18)
 
 - The repository is now called `PSI-HOTEL-CHYNE-MCP`; every link points to the new name. GitHub redirects the old address.

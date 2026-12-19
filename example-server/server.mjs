@@ -3,8 +3,8 @@
 // Additional terms under section 7 of the licence: see ../NOTICE.md
 
 // Example MCP server for Psí hotel Chýně, a dog hotel near Prague.
-// It forwards three read-only tools to the hotel's public MCP server, so the user
-// sees live rooms, prices and availability. The fourth tool, send_inquiry, is only
+// It forwards four read-only tools to the hotel's public MCP server, so the user
+// sees live rooms, prices, availability and a form link. The fifth tool, send_inquiry, is only
 // simulated. Two safety rules hold the whole file: the inquiry never leaves the
 // computer, and a read-only call with a parameter its tool does not know is refused.
 
@@ -43,9 +43,39 @@ const availability = {
   sizes: answers("small", "medium", "large", "giant"),
   bite: answers("no", "yes"),
 };
+// Free text in a link is visible to anyone who has the URL. Reject obvious
+// e-mail addresses and phone numbers locally, even in a dog's details.
+const linkText = (limit) => (value) => typeof value === "string" && value.length <= limit &&
+  !value.includes("@") && !/(?:\d[ .()-]*){6}/.test(value);
+const hour = (value) => value === "" || (typeof value === "string" && /^(?:0[89]|1\d|20):00$/.test(value));
+const dogFields = {
+  name: linkText(60),
+  breed: linkText(80),
+  size: oneOf("small", "medium", "large", "giant"),
+  sex: oneOf("male", "female"),
+  heat: oneOf("now", "soon", "no", "male", "unknown"),
+  bite: oneOf("no", "yes"),
+  biteDog: oneOf("no", "yes"),
+};
+const prefill = {
+  service: availability.service,
+  variant: availability.variant,
+  from: isDate,
+  to: isDate,
+  dogCount: (value) => Number.isSafeInteger(value) || value === "more",
+  dogs: (dogs) => Array.isArray(dogs) && dogs.length <= 4 && dogs.every((dog) =>
+    dog && typeof dog === "object" && !Array.isArray(dog) &&
+    dogFields.name(dog.name) && dogFields.breed(dog.breed) &&
+    Object.entries(dog).every(([key, value]) => Object.hasOwn(dogFields, key) && dogFields[key](value))),
+  arrivalTime: hour,
+  departureTime: hour,
+  language: oneOf("cs", "en", "de", "es", "fr", "it", "pl", "sk", "ru", "uk", "zh"),
+  promoCode: linkText(80),
+};
 const READ_ONLY_TOOLS = new Map([
   ["get_hotel_info", {}],
   ["check_availability", availability],
+  ["prepare_inquiry_form", prefill],
   ["get_price_quote", { ...availability, heat: answers("now", "soon", "no", "male", "unknown") }],
 ]);
 const INQUIRY_TOOL = "send_inquiry";
@@ -64,22 +94,22 @@ const text = (value) => ({ content: [{ type: "text", text: value }] });
 // show a schema error instead of the reason.
 const refusal = (content) => ({ content, isError: true });
 
-function unknownParameter(allowed) {
-  return allowed.length > 0
-    ? `Unknown parameter, nothing was sent to the hotel. This tool takes only: ${allowed.join(", ")}.`
-    : "Unknown parameter, nothing was sent to the hotel. This tool takes no parameters.";
+function unknownParameter(key) {
+  return `Unknown parameter ${key}. Nothing was sent to the hotel.`;
 }
 
 // Build the server. `upstream` needs only listTools() and callTool({ name, arguments }),
 // so the test can pass a fake instead of a live connection.
 export function createExampleServer(upstream) {
   const server = new Server(
-    { name: "psi-hotel-chyne-example", version: "1.2.2" },
+    { name: "psi-hotel-chyne-example", version: "1.3.0" },
     {
       capabilities: { tools: {} },
       instructions:
         "Rooms, prices and availability come live from the hotel server; prices are indicative and reserve nothing. " +
-        "send_inquiry is only a simulation and sends nothing.",
+        "Ask one question at a time and offer choices. Never put contact details in read tools or links. " +
+        "Before asking for contact details, ask for consent. Without clear consent, use prepare_inquiry_form " +
+        "and give the person its link unchanged. send_inquiry is only a simulation and sends nothing.",
     },
   );
 
@@ -111,9 +141,18 @@ export function createExampleServer(upstream) {
     }
 
     const validators = READ_ONLY_TOOLS.get(name);
-    const allowed = Object.keys(validators);
-    if (Object.keys(args).some((key) => !allowed.includes(key))) {
-      return refusal(text(unknownParameter(allowed)).content);
+    const unknown = Object.keys(args).find((key) => !Object.hasOwn(validators, key));
+    if (unknown !== undefined) {
+      return refusal(text(name === "get_hotel_info"
+        ? "Unknown parameter, nothing was sent to the hotel. This tool takes no parameters."
+        : unknownParameter(unknown)).content);
+    }
+    if (validators === prefill && Array.isArray(args.dogs)) {
+      for (const [i, dog] of args.dogs.entries()) {
+        if (!dog || typeof dog !== "object" || Array.isArray(dog)) continue;
+        const key = Object.keys(dog).find((field) => !Object.hasOwn(dogFields, field));
+        if (key !== undefined) return refusal(text(unknownParameter(`dogs[${i}].${key}`)).content);
+      }
     }
     for (const [key, value] of Object.entries(args)) {
       if (!validators[key](value)) {
@@ -148,7 +187,7 @@ function markSimulation(tool) {
 }
 
 async function startStdioServer() {
-  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.2.2" });
+  const client = new Client({ name: "psi-hotel-chyne-example", version: "1.3.0" });
   try {
     await client.connect(new StreamableHTTPClientTransport(new URL(HOTEL_URL)));
   } catch {

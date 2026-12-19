@@ -22,6 +22,7 @@ Psí hotel Chýně se nachází v Chýni u Prahy v České republice. Jeho veře
 | `get_hotel_info` | Informace o hotelu | Ano | Vrátí služby hotelu, pokoje s cenami za 24 hodin v Kč, velikostní kategorie psů, pravidla sezóny a příplatky, kontaktní údaje a odkazy na poptávkový formulář, ceník a podmínky. |
 | `check_availability` | Ověření dostupnosti | Ano | Zjistí, ve kterých dnech zadaného období je služba plně obsazená nebo uzavřená. |
 | `get_price_quote` | Orientační výpočet ceny | Ano | Vrátí orientační cenu pro každý nabízený pokoj, nebo pro službu bez pokojů, jako rozpětí od `czk` do `czkMax` podle termínu, počtu psů a známých údajů o velikosti, hárání a agresivitě vůči jiným psům. Součástí je dostupnost ve stejném termínu. |
+| `prepare_inquiry_form` | Příprava poptávkového formuláře | Ano | Sestaví odkaz na formulář hotelu pouze z údajů o pobytu. |
 | `send_inquiry` | Odeslání nezávazné poptávky | Ne | Odešle hotelu nezávaznou poptávku za osobu, kterou zastupujete. |
 
 Aktuální ceny zjistíte pomocí `get_hotel_info`.
@@ -29,6 +30,8 @@ Aktuální ceny zjistíte pomocí `get_hotel_info`.
 **Nevolejte `send_inquiry` na zkoušku. Nástroj odešle hotelu skutečnou poptávku.**
 
 Poptávka obsahuje osobní údaje. Jak s nimi hotel nakládá, najdete v [zásadách ochrany osobních údajů](https://psihotelchyne.cz/soukromi).
+
+Ochrana osobních údajů: Nástroje `check_availability`, `get_price_quote` a `prepare_inquiry_form` přijímají výhradně parametry pobytu (služba, pokoj, termíny, počet psů a odpovědi o každém psovi; `prepare_inquiry_form` navíc jméno a plemeno psa, časy předání a slevový kód); jiné parametry server odmítne. Odkaz na poptávkový formulář, který tyto nástroje vracejí, obsahuje pouze tyto údaje a kontaktní pole formuláře ponechává prázdná. Jméno, telefon a e-mail přijímá výhradně nástroj `send_inquiry`. Pokyny serveru ukládají asistentovi, aby si před jejich vyžádáním vyžádal souhlas uživatele. Pokud uživatel nesouhlasí, asistent kontaktní údaje nevyžaduje a předá mu odkaz na formulář, do kterého je uživatel vyplní sám.
 
 ## Jak vypadají odpovědi
 

@@ -11,11 +11,12 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { createExampleServer } from "./server.mjs";
 
-const KNOWN_NAMES = ["get_hotel_info", "check_availability", "get_price_quote", "send_inquiry"];
+const KNOWN_NAMES = ["get_hotel_info", "check_availability", "get_price_quote", "prepare_inquiry_form", "send_inquiry"];
 
 const FAKE_TOOLS = [
   { name: "get_hotel_info", description: "Hotel information.", inputSchema: { type: "object" } },
   { name: "check_availability", description: "Check availability.", inputSchema: { type: "object" } },
+  { name: "prepare_inquiry_form", description: "Prepare a form link.", inputSchema: { type: "object" } },
   { name: "get_price_quote", description: "Indicative price quote.", inputSchema: { type: "object" } },
   {
     name: "send_inquiry",
@@ -164,6 +165,7 @@ test("a read-only tool with an unknown parameter never reaches the hotel", async
       ["get_hotel_info", info],
       ["check_availability", availability],
       ["get_price_quote", quote],
+      ["prepare_inquiry_form", { from: availability.from, dogCount: 1, dogs: [] }],
     ]) {
       const result = await client.callTool({
         name,
@@ -174,7 +176,7 @@ test("a read-only tool with an unknown parameter never reaches the hotel", async
       assert.equal(result.structuredContent, undefined);
       const answer = JSON.stringify(result);
       assert.equal(answer.includes("test@example.com"), false);
-      assert.equal(answer.includes("email"), false);
+      assert.equal(answer.includes("email"), name !== "get_hotel_info");
     }
     assert.deepEqual(upstream.calls, []);
 
@@ -216,6 +218,30 @@ test("invalid values stay local even under allowed parameter names", async () =>
     const args = { ...dates, dogs: 2, sizes: ["", "giant"], bite: ["", "yes"], heat: ["unknown", ""] };
     await client.callTool({ name: "get_price_quote", arguments: args });
     assert.deepEqual(upstream.calls, [{ name: "get_price_quote", arguments: args }]);
+  } finally {
+    await client.close();
+    await server.close();
+  }
+});
+
+test("the prefill tool forwards stay fields and keeps unknown dog fields and contact values local", async () => {
+  const upstream = createFakeUpstream();
+  const { client, server } = await connectThroughMemory(upstream);
+  try {
+    const name = "prepare_inquiry_form";
+    const dog = { name: "Čiko", breed: "Mops", sex: "male", size: "small", bite: "no" };
+    const args = { from: "2027-02-14", dogCount: 1, dogs: [dog], arrivalTime: "08:00", promoCode: "WINTER" };
+    const email = "owner@example.com";
+    for (const invalid of [{ dogs: [{ ...dog, email }] }, { dogs: [{ ...dog, name: email }] },
+      { promoCode: email }, { departureTime: email }, { dogs: [{ ...dog, phone: INQUIRY_FIELDS.phone }] }]) {
+      const result = await client.callTool({ name, arguments: { ...args, ...invalid } });
+      assert.equal(result.isError, true);
+      assert.ok(!JSON.stringify(result).includes(email));
+      if (invalid.dogs?.[0].email) assert.match(result.content[0].text, /dogs\[0\]\.email/);
+    }
+    assert.deepEqual(upstream.calls, []);
+    await client.callTool({ name, arguments: args });
+    assert.deepEqual(upstream.calls, [{ name, arguments: args }]);
   } finally {
     await client.close();
     await server.close();
